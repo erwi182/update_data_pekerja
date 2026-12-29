@@ -13,12 +13,15 @@
       --pink-soft: #FDECEC;
       --pink-dark: #D47F7F;
       --cream: #FFF6D8;
-      --cream-strong: #FBE9A7;
       --bg: #F4FAF9;
       --card: #FFFFFF;
       --text: #2D3748;
       --muted: #8492A6;
       --border: #E2ECEB;
+      --error: #DC2626;
+      --error-bg: #FEF2F2;
+      --valid: #16A34A;
+      --valid-bg: #F0FDF4;
       --radius: 20px;
       --radius-sm: 14px;
     }
@@ -34,18 +37,17 @@
       background: linear-gradient(180deg, #E5F4F3 0%, #F8FCFC 100%);
       color: var(--text);
       min-height: 100vh;
-      padding: 18px 14px 96px;
+      padding: 24px 14px 48px;
     }
 
     .app-shell {
-      max-width: 760px;
+      max-width: 720px;
       margin: 0 auto;
     }
 
-    /* Header Aesthetic */
     .hero {
       text-align: center;
-      padding: 14px 10px 18px;
+      padding: 12px 10px 22px;
     }
 
     .hero-badge {
@@ -63,52 +65,22 @@
     }
 
     .hero h1 {
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 800;
       color: var(--text);
       letter-spacing: -0.3px;
     }
 
     .hero p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    /* Top Pill Switcher */
-    .pill-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #FFFFFF;
-      padding: 6px;
-      border-radius: 999px;
-      box-shadow: 0 6px 20px rgba(87, 168, 166, 0.12);
-      margin-bottom: 18px;
-    }
-
-    .pill-btn {
-      border: none;
-      background: transparent;
-      padding: 11px 14px;
-      border-radius: 999px;
       font-size: 0.9rem;
-      font-weight: 700;
       color: var(--muted);
-      cursor: pointer;
-      transition: all 0.2s ease;
+      margin-top: 6px;
     }
 
-    .pill-btn.active {
-      background: var(--teal);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(120, 194, 192, 0.4);
-    }
-
-    /* Card */
     .card {
       background: var(--card);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 22px;
       box-shadow: 0 10px 28px rgba(45, 55, 72, 0.05);
       border: 1px solid rgba(226, 236, 235, 0.7);
       margin-bottom: 16px;
@@ -145,13 +117,6 @@
       flex-shrink: 0;
     }
 
-    .hint {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    /* Inputs & Selects */
     select, input {
       width: 100%;
       min-height: 46px;
@@ -171,7 +136,18 @@
       box-shadow: 0 0 0 4px rgba(120, 194, 192, 0.18);
     }
 
-    /* Alert */
+    /* Visual Validasi Real-Time */
+    input.is-invalid, select.is-invalid {
+      border-color: var(--error) !important;
+      background: var(--error-bg) !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12) !important;
+    }
+
+    input.is-valid, select.is-valid {
+      border-color: var(--valid) !important;
+      background: var(--valid-bg) !important;
+    }
+
     .alert {
       display: none;
       padding: 12px 16px;
@@ -196,11 +172,11 @@
       border: 1px solid #CBEAE8;
     }
 
-    /* Update Rows (3 default) */
     .rows-container {
       display: flex;
       flex-direction: column;
       gap: 12px;
+      margin-top: 6px;
     }
 
     .update-row {
@@ -224,6 +200,17 @@
       font-size: 0.72rem;
       color: var(--muted);
       padding-left: 4px;
+      transition: color 0.15s;
+    }
+
+    .format-hint.error-text {
+      color: var(--error);
+      font-weight: 600;
+    }
+
+    .format-hint.valid-text {
+      color: var(--valid);
+      font-weight: 600;
     }
 
     .pw-box {
@@ -265,12 +252,10 @@
       transition: all 0.15s;
     }
 
-    .btn-remove-row:hover {
-      background: #FADADA;
-    }
+    .btn-remove-row:hover { background: #FADADA; }
 
     .btn-add-row {
-      margin-top: 12px;
+      margin-top: 14px;
       width: 100%;
       min-height: 44px;
       border: 1.5px dashed var(--teal);
@@ -283,9 +268,7 @@
       transition: all 0.2s;
     }
 
-    .btn-add-row:hover {
-      background: #DDF0EF;
-    }
+    .btn-add-row:hover { background: #DDF0EF; }
 
     .btn-submit {
       width: 100%;
@@ -306,80 +289,16 @@
     .btn-submit:hover { background: var(--teal-dark); }
     .btn-submit:disabled { background: #B8C7C7; box-shadow: none; cursor: not-allowed; }
 
-    /* Recap KPI Cards */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .kpi-card {
-      border-radius: 18px;
-      padding: 16px 12px;
-      text-align: center;
-      box-shadow: 0 6px 16px rgba(45, 55, 72, 0.04);
-    }
-
-    .kpi-card.cream { background: var(--cream); color: #6E5614; }
-    .kpi-card.teal { background: var(--teal-soft); color: #2B706E; }
-    .kpi-card.pink { background: var(--pink-soft); color: #A64E4E; }
-
-    .kpi-val { font-size: 1.6rem; font-weight: 800; }
-    .kpi-label { font-size: 0.74rem; font-weight: 700; margin-top: 2px; opacity: 0.85; }
-
-    .filter-bar {
-      display: grid;
-      grid-template-columns: 1fr 160px auto;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
     .btn-soft {
-      min-height: 46px;
-      padding: 0 16px;
+      min-height: 36px;
+      padding: 0 12px;
       border: none;
-      border-radius: var(--radius-sm);
+      border-radius: 10px;
       background: var(--cream);
       color: #6E5614;
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.78rem;
       cursor: pointer;
-    }
-
-    /* Table */
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid #EEF4F4; }
-    th { font-size: 0.74rem; text-transform: uppercase; color: var(--muted); font-weight: 800; }
-
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
-
-    .badge-pending { background: var(--cream); color: #8A6D1F; }
-    .badge-done { background: var(--teal-soft); color: var(--teal-dark); }
-    .badge-rev { background: var(--pink-soft); color: var(--pink-dark); }
-
-    /* Mobile Recap List */
-    .recap-cards { display: none; flex-direction: column; gap: 10px; }
-    .recap-item {
-      background: #F9FCFC;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-    }
-
-    .recap-item-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      gap: 8px;
     }
 
     .hidden { display: none !important; }
@@ -445,60 +364,10 @@
     .summary-row .cat { color: var(--muted); font-weight: 700; }
     .summary-row .val { color: var(--text); font-weight: 800; text-align: right; word-break: break-word; }
 
-    .modal-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    /* Mobile Bottom Navigation Bar */
-    .bottom-nav {
-      display: none;
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--cream);
-      padding: 10px 18px 14px;
-      justify-content: space-around;
-      box-shadow: 0 -6px 20px rgba(45, 55, 72, 0.08);
-      border-top-left-radius: 22px;
-      border-top-right-radius: 22px;
-      z-index: 90;
-    }
-
-    .bnav-btn {
-      border: none;
-      background: transparent;
-      color: #A08642;
-      font-size: 0.78rem;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      padding: 6px 18px;
-      border-radius: 14px;
-      cursor: pointer;
-    }
-
-    .bnav-btn.active {
-      background: #FFFFFF;
-      color: var(--teal-dark);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-    }
-
     @media (max-width: 640px) {
-      .pill-tabs { display: none; }
-      .bottom-nav { display: flex; }
       .update-row { grid-template-columns: 1fr; }
-      .btn-remove-row { width: 100%; height: 36px; font-size: 0.82rem; }
+      .btn-remove-row { width: 100%; height: 38px; font-size: 0.82rem; }
       .btn-remove-row::after { content: ' Hapus Baris'; }
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .kpi-grid .kpi-card:last-child { grid-column: span 2; }
-      .filter-bar { grid-template-columns: 1fr; }
-      .table-wrap { display: none; }
-      .recap-cards { display: flex; }
     }
   </style>
 </head>
@@ -507,148 +376,74 @@
     <div class="hero">
       <div class="hero-badge">PORTAL DATA PEKERJA</div>
       <h1>Pembaruan Data</h1>
-      <p>Pilih nama kamu, lalu pilih kategori data yang berubah.</p>
-    </div>
-
-    <div class="pill-tabs">
-      <button type="button" class="pill-btn active" id="tabFormBtn" onclick="switchTab('form')">Form Update</button>
-      <button type="button" class="pill-btn" id="tabRecapBtn" onclick="switchTab('recap')">Rekapitulasi</button>
+      <p>Pilih nama kamu, lalu pilih kategori data yang ingin di perbarui</p>
     </div>
 
     <div id="globalAlert" class="alert"></div>
 
-    <!-- TAB 1: FORM -->
-    <div id="tabForm">
-      <form id="updateForm" novalidate>
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title"><span class="step-dot">1</span> Nama Lengkap</div>
-            <button type="button" class="btn-soft" style="min-height:34px;padding:0 12px;font-size:0.76rem;" onclick="loadData(true)">Muat Ulang</button>
-          </div>
-          <select id="namaSelect" required>
-            <option value="">Memuat daftar nama...</option>
-          </select>
+    <form id="updateForm" novalidate>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="step-dot">1</span> Nama Lengkap</div>
+          <button type="button" class="btn-soft" onclick="loadNames(true)">Muat Ulang</button>
         </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title"><span class="step-dot">2</span> Data yang Diperbarui</div>
-          </div>
-          <p class="hint">Tersedia 3 baris default. Kategori yang sudah dipilih tidak akan bisa dipilih lagi di baris lain.</p>
-
-          <div class="rows-container" id="rowsContainer"></div>
-
-          <button type="button" class="btn-add-row" id="addRowBtn" onclick="addUpdateRow()">+ Tambah Baris Lain</button>
-          <button type="submit" class="btn-submit" id="submitBtn">Kirim Pembaruan</button>
-        </div>
-      </form>
-    </div>
-
-    <!-- TAB 2: REKAP -->
-    <div id="tabRecap" class="hidden">
-      <div class="kpi-grid">
-        <div class="kpi-card teal">
-          <div class="kpi-val" id="kpiWorkers">0</div>
-          <div class="kpi-label">Pekerja Update</div>
-        </div>
-        <div class="kpi-card cream">
-          <div class="kpi-val" id="kpiItems">0</div>
-          <div class="kpi-label">Total Item</div>
-        </div>
-        <div class="kpi-card pink">
-          <div class="kpi-val" id="kpiPending">0</div>
-          <div class="kpi-label">Belum Dicek</div>
-        </div>
+        <select id="namaSelect" required>
+          <option value="">Memuat daftar nama...</option>
+        </select>
       </div>
 
       <div class="card">
-        <div class="filter-bar">
-          <input type="text" id="searchInput" placeholder="Cari nama atau kategori..." oninput="renderRecap()" />
-          <select id="statusFilter" onchange="renderRecap()">
-            <option value="">Semua Status</option>
-            <option value="Belum Dicek">Belum Dicek</option>
-            <option value="Selesai">Selesai</option>
-            <option value="Perlu Revisi">Perlu Revisi</option>
-          </select>
-          <button type="button" class="btn-soft" onclick="loadData(true)">Refresh</button>
+        <div class="card-header">
+          <div class="card-title"><span class="step-dot">2</span> Data yang Diperbarui</div>
         </div>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Waktu</th>
-                <th>Nama</th>
-                <th>Kategori</th>
-                <th>Data Baru</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="recapTableBody">
-              <tr><td colspan="5" style="text-align:center;color:#8492A6;">Memuat data...</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <div class="rows-container" id="rowsContainer"></div>
 
-        <div class="recap-cards" id="recapCards"></div>
+        <button type="button" class="btn-add-row" id="addRowBtn" onclick="addUpdateRow()">+ Tambah Baris Lain</button>
+        <button type="submit" class="btn-submit" id="submitBtn">Kirim Pembaruan</button>
       </div>
-    </div>
+    </form>
   </div>
-
-  <!-- Mobile Bottom Bar -->
-  <nav class="bottom-nav">
-    <button type="button" class="bnav-btn active" id="bnavForm" onclick="switchTab('form')">
-      <span>✎</span><span>Update</span>
-    </button>
-    <button type="button" class="bnav-btn" id="bnavRecap" onclick="switchTab('recap')">
-      <span>☰</span><span>Rekap</span>
-    </button>
-  </nav>
 
   <!-- Modal Ringkasan -->
   <div id="summaryModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="check-circle">✓</div>
       <h3>Update Berhasil!</h3>
-      <p class="hint" id="modalMeta" style="margin-bottom:0;"></p>
+      <p id="modalMeta" style="font-size:0.84rem;color:#8492A6;margin-top:4px;"></p>
       <div class="summary-list" id="modalSummaryList"></div>
-      <div class="modal-actions">
-        <button type="button" class="btn-soft" onclick="closeModal(false)">Tutup</button>
-        <button type="button" class="btn-submit" style="margin-top:0;min-height:46px;font-size:0.9rem;" onclick="closeModal(true)">Lihat Rekap</button>
-      </div>
+      <button type="button" class="btn-submit" style="margin-top:0;min-height:46px;font-size:0.92rem;" onclick="closeModal()">Selesai</button>
     </div>
   </div>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbwKWCtPt5HxOhSScmY9g7wQrhpNt994Oz5wfOUYjlMfYCk_PVmxPYDzjeocli-WILsV/exec';
 
-    // Aturan format baku untuk setiap kategori
     const CATEGORIES = [
-      { key: 'EMAIL', type: 'email', hint: 'Format email valid (contoh: nama@email.com)', placeholder: 'nama@email.com' },
+      { key: 'EMAIL', type: 'email', hint: 'Contoh: nama@email.com', placeholder: 'nama@email.com' },
       { key: 'NO TELP', type: 'numeric', minLen: 9, maxLen: 15, hint: 'Hanya angka (9-15 digit)', placeholder: '0812xxxxxxxx' },
-      { key: 'ID SIKAP', type: 'text', hint: 'Sesuai ID SIKAP resmi', placeholder: 'Masukkan ID SIKAP' },
-      { key: 'PASSWORD SIKAP', type: 'password', hint: 'Password disembunyikan di rekap publik', placeholder: 'Password baru' },
+      { key: 'ID SIKAP', type: 'text', minLen: 3, hint: 'Sesuai ID SIKAP resmi', placeholder: 'Masukkan ID SIKAP' },
+      { key: 'PASSWORD SIKAP', type: 'password', minLen: 4, hint: 'Minimal 4 karakter', placeholder: 'Password baru' },
       { key: 'NO KARTU KELUARGA', type: 'numeric', exactLen: 16, hint: 'Hanya angka, wajib 16 digit', placeholder: '16 digit nomor KK' },
       { key: 'STATUS PERNIKAHAN', type: 'select', options: ['Belum Menikah', 'Menikah', 'Cerai Hidup', 'Cerai Mati'], hint: 'Pilih dari daftar' },
       { key: 'JUMLAH ANAK', type: 'numeric', maxLen: 2, hint: 'Hanya angka (contoh: 0, 1, 2)', placeholder: '0' },
-      { key: 'NO RUMAH/ DESA/ DUKUH/ JALAN', type: 'text', hint: 'Tulis alamat lengkap jalan/no. rumah', placeholder: 'Jl. / No. Rumah / Desa' },
+      { key: 'NO RUMAH/ DESA/ DUKUH/ JALAN', type: 'text', minLen: 3, hint: 'Alamat jalan/no. rumah', placeholder: 'Jl. / No. Rumah / Desa' },
       { key: 'RT', type: 'numeric', maxLen: 3, hint: 'Hanya angka (contoh: 003)', placeholder: '003' },
       { key: 'RW', type: 'numeric', maxLen: 3, hint: 'Hanya angka (contoh: 005)', placeholder: '005' },
-      { key: 'KELURAHAN', type: 'text', hint: 'Nama kelurahan sesuai KTP/domisili', placeholder: 'Nama kelurahan' },
-      { key: 'KECAMATAN', type: 'text', hint: 'Nama kecamatan', placeholder: 'Nama kecamatan' },
-      { key: 'KOTA / KABUPATEN', type: 'text', hint: 'Contoh: Jakarta Pusat', placeholder: 'Kota / Kabupaten' },
-      { key: 'PROVINSI', type: 'text', hint: 'Contoh: DKI Jakarta', placeholder: 'Provinsi' },
+      { key: 'KELURAHAN', type: 'text', minLen: 3, hint: 'Nama kelurahan sesuai KTP/domisili', placeholder: 'Nama kelurahan' },
+      { key: 'KECAMATAN', type: 'text', minLen: 3, hint: 'Nama kecamatan', placeholder: 'Nama kecamatan' },
+      { key: 'KOTA / KABUPATEN', type: 'text', minLen: 3, hint: 'Contoh: Jakarta Pusat', placeholder: 'Kota / Kabupaten' },
+      { key: 'PROVINSI', type: 'text', minLen: 3, hint: 'Contoh: DKI Jakarta', placeholder: 'Provinsi' },
       { key: 'PENDIDIKAN TERAKHIR', type: 'select', options: ['SD', 'SMP', 'SMA / SMK', 'D1 / D2 / D3', 'D4 / S1', 'S2', 'S3'], hint: 'Pilih dari daftar' },
-      { key: 'JURUSAN (PENDIDIKAN)', type: 'text', hint: 'Contoh: Teknik Sipil / IPA', placeholder: 'Jurusan pendidikan' },
+      { key: 'JURUSAN (PENDIDIKAN)', type: 'text', minLen: 2, hint: 'Contoh: Teknik Sipil / IPA', placeholder: 'Jurusan pendidikan' },
       { key: 'NPWP', type: 'numeric', minLen: 15, maxLen: 16, hint: 'Hanya angka (15-16 digit tanpa titik/strip)', placeholder: 'Hanya angka NPWP' },
       { key: 'NPWP 16 DIGIT', type: 'numeric', exactLen: 16, hint: 'Hanya angka, wajib 16 digit', placeholder: '16 digit NPWP' },
       { key: 'NO REKENING', type: 'numeric', minLen: 8, maxLen: 20, hint: 'Hanya angka tanpa spasi/strip', placeholder: 'Nomor rekening aktif' },
-      { key: 'CABANG REKENING', type: 'text', hint: 'Contoh: Bank DKI Cempaka Putih', placeholder: 'Bank & cabang' },
+      { key: 'CABANG REKENING', type: 'text', minLen: 3, hint: 'Contoh: Bank DKI Cempaka Putih', placeholder: 'Bank & cabang' },
       { key: 'BPJS KESEHATAN', type: 'numeric', exactLen: 13, hint: 'Hanya angka, wajib 13 digit', placeholder: '13 digit nomor BPJS' },
       { key: 'BPJS TK', type: 'numeric', minLen: 11, maxLen: 16, hint: 'Hanya angka KPJ / BPJS TK', placeholder: 'Nomor BPJS TK' }
     ];
 
-    let allRecap = [];
     let rowCounter = 0;
 
     function getCatDef(key) {
@@ -661,18 +456,64 @@
       el.className = msg ? 'alert ' + type : 'alert';
     }
 
-    function switchTab(tab) {
-      const isForm = tab === 'form';
-      document.getElementById('tabForm').classList.toggle('hidden', !isForm);
-      document.getElementById('tabRecap').classList.toggle('hidden', isForm);
-      document.getElementById('tabFormBtn').classList.toggle('active', isForm);
-      document.getElementById('tabRecapBtn').classList.toggle('active', !isForm);
-      document.getElementById('bnavForm').classList.toggle('active', isForm);
-      document.getElementById('bnavRecap').classList.toggle('active', !isForm);
-      if (!isForm) renderRecap();
+    // Fungsi validasi baku per kategori -> mengembalikan pesan error (string) atau null jika valid
+    function getValidationError(def, value) {
+      if (!def) return null;
+      const v = value.trim();
+      if (!v) return 'Kolom ini wajib diisi.';
+
+      if (def.type === 'email') {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        if (!emailRegex.test(v)) return 'Format email belum valid (contoh: nama@email.com).';
+      }
+
+      if (def.type === 'numeric') {
+        if (!/^\d+$/.test(v)) return 'Hanya boleh berisi angka.';
+        if (def.exactLen && v.length !== def.exactLen) {
+          return `Wajib ${def.exactLen} digit (saat ini ${v.length} digit).`;
+        }
+        if (def.minLen && v.length < def.minLen) {
+          return `Minimal ${def.minLen} digit (saat ini ${v.length} digit).`;
+        }
+        if (def.maxLen && v.length > def.maxLen) {
+          return `Maksimal ${def.maxLen} digit.`;
+        }
+      }
+
+      if ((def.type === 'text' || def.type === 'password') && def.minLen && v.length < def.minLen) {
+        return `Minimal ${def.minLen} karakter.`;
+      }
+
+      return null;
     }
 
-    // Inisialisasi tepat 3 baris default kosong
+    // Terapkan warna merah/hijau dan teks keterangan langsung di bawah kolom
+    function validateFieldVisual(inputEl, hintEl, def) {
+      const val = inputEl.value.trim();
+
+      if (!val) {
+        inputEl.classList.remove('is-valid', 'is-invalid');
+        hintEl.textContent = def.hint || '';
+        hintEl.className = 'format-hint';
+        return false;
+      }
+
+      const err = getValidationError(def, val);
+      if (err) {
+        inputEl.classList.remove('is-valid');
+        inputEl.classList.add('is-invalid');
+        hintEl.textContent = err;
+        hintEl.className = 'format-hint error-text';
+        return false;
+      } else {
+        inputEl.classList.remove('is-invalid');
+        inputEl.classList.add('is-valid');
+        hintEl.textContent = 'Format sesuai ✓';
+        hintEl.className = 'format-hint valid-text';
+        return true;
+      }
+    }
+
     function initDefaultRows() {
       document.getElementById('rowsContainer').innerHTML = '';
       rowCounter = 0;
@@ -681,7 +522,6 @@
       addUpdateRow();
     }
 
-    // Perbarui semua dropdown agar kategori yang sudah dipilih tidak bisa dipilih di baris lain
     function refreshCategoryOptions() {
       const selects = Array.from(document.querySelectorAll('.cat-select'));
       const chosen = selects.map(s => s.value).filter(Boolean);
@@ -701,8 +541,7 @@
         });
       });
 
-      const addBtn = document.getElementById('addRowBtn');
-      addBtn.classList.toggle('hidden', selects.length >= CATEGORIES.length);
+      document.getElementById('addRowBtn').classList.toggle('hidden', selects.length >= CATEGORIES.length);
     }
 
     function addUpdateRow() {
@@ -710,11 +549,9 @@
       if (container.children.length >= CATEGORIES.length) return;
 
       rowCounter++;
-      const rowId = 'row-' + rowCounter;
-
       const row = document.createElement('div');
       row.className = 'update-row';
-      row.id = rowId;
+      row.id = 'row-' + rowCounter;
 
       const catSelect = document.createElement('select');
       catSelect.className = 'cat-select';
@@ -761,66 +598,75 @@
       }
 
       const def = getCatDef(key);
+      let inputEl;
+
+      const hintEl = document.createElement('div');
+      hintEl.className = 'format-hint';
+      hintEl.textContent = def.hint || '';
 
       if (def.type === 'select') {
-        const sel = document.createElement('select');
-        sel.className = 'val-input';
-        sel.innerHTML = '<option value="">-- Pilih Jawaban --</option>' +
+        inputEl = document.createElement('select');
+        inputEl.className = 'val-input';
+        inputEl.innerHTML = '<option value="">-- Pilih Jawaban --</option>' +
           def.options.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
-        wrap.appendChild(sel);
+        inputEl.addEventListener('change', () => validateFieldVisual(inputEl, hintEl, def));
+        wrap.appendChild(inputEl);
       } else if (def.type === 'password') {
         const box = document.createElement('div');
         box.className = 'pw-box';
-        const inp = document.createElement('input');
-        inp.type = 'password';
-        inp.className = 'val-input';
-        inp.placeholder = def.placeholder || '';
+        inputEl = document.createElement('input');
+        inputEl.type = 'password';
+        inputEl.className = 'val-input';
+        inputEl.placeholder = def.placeholder || '';
+        inputEl.addEventListener('input', () => validateFieldVisual(inputEl, hintEl, def));
+        inputEl.addEventListener('blur', () => validateFieldVisual(inputEl, hintEl, def));
+
         const toggle = document.createElement('button');
         toggle.type = 'button';
         toggle.className = 'pw-toggle';
         toggle.textContent = 'Lihat';
         toggle.onclick = () => {
-          const isPw = inp.type === 'password';
-          inp.type = isPw ? 'text' : 'password';
+          const isPw = inputEl.type === 'password';
+          inputEl.type = isPw ? 'text' : 'password';
           toggle.textContent = isPw ? 'Tutup' : 'Lihat';
         };
-        box.appendChild(inp);
+        box.appendChild(inputEl);
         box.appendChild(toggle);
         wrap.appendChild(box);
       } else if (def.type === 'numeric') {
-        const inp = document.createElement('input');
-        inp.type = 'text';
-        inp.setAttribute('inputmode', 'numeric');
-        inp.className = 'val-input';
-        inp.placeholder = def.placeholder || 'Hanya angka';
-        if (def.exactLen) inp.maxLength = def.exactLen;
-        else if (def.maxLen) inp.maxLength = def.maxLen;
-        // Otomatis buang huruf/simbol saat user mengetik
-        inp.addEventListener('input', () => {
-          inp.value = inp.value.replace(/\D/g, '');
+        inputEl = document.createElement('input');
+        inputEl.type = 'text';
+        inputEl.setAttribute('inputmode', 'numeric');
+        inputEl.className = 'val-input';
+        inputEl.placeholder = def.placeholder || 'Hanya angka';
+        if (def.exactLen) inputEl.maxLength = def.exactLen;
+        else if (def.maxLen) inputEl.maxLength = def.maxLen;
+
+        inputEl.addEventListener('input', () => {
+          inputEl.value = inputEl.value.replace(/\D/g, '');
+          validateFieldVisual(inputEl, hintEl, def);
         });
-        wrap.appendChild(inp);
+        inputEl.addEventListener('blur', () => validateFieldVisual(inputEl, hintEl, def));
+        wrap.appendChild(inputEl);
       } else {
-        const inp = document.createElement('input');
-        inp.type = def.type === 'email' ? 'email' : 'text';
-        inp.className = 'val-input';
-        inp.placeholder = def.placeholder || 'Masukkan data baru';
-        wrap.appendChild(inp);
+        inputEl = document.createElement('input');
+        inputEl.type = def.type === 'email' ? 'email' : 'text';
+        inputEl.className = 'val-input';
+        inputEl.placeholder = def.placeholder || 'Masukkan data baru';
+
+        inputEl.addEventListener('input', () => validateFieldVisual(inputEl, hintEl, def));
+        inputEl.addEventListener('blur', () => validateFieldVisual(inputEl, hintEl, def));
+        wrap.appendChild(inputEl);
       }
 
-      if (def.hint) {
-        const hint = document.createElement('div');
-        hint.className = 'format-hint';
-        hint.textContent = def.hint;
-        wrap.appendChild(hint);
-      }
+      wrap.appendChild(hintEl);
     }
 
-    async function loadData(showMsg = false) {
+    async function loadNames(showMsg = false) {
       const select = document.getElementById('namaSelect');
       try {
-        if (showMsg) showAlert('Memuat data dari spreadsheet...', 'info');
-        const res = await fetch(API_URL + '?t=' + Date.now());
+        if (showMsg) showAlert('Memuat daftar nama dari spreadsheet...', 'info');
+        const res = await fetch(API_URL + '?action=getNames&t=' + Date.now());
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const json = await res.json();
 
@@ -833,8 +679,8 @@
         const currentVal = select.value;
         const names = json.names || [];
         if (names.length === 0) {
-          select.innerHTML = '<option value="">(Daftar nama kosong - cek SHEET_MASTER_NAME & COL_NAMA_MASTER)</option>';
-          showAlert('Koneksi berhasil, tetapi daftar nama kosong. Pastikan nama tab & kolom master di Code.gs sudah benar.', 'error');
+          select.innerHTML = '<option value="">(Daftar nama kosong)</option>';
+          showAlert('Koneksi berhasil, tetapi daftar nama kosong. Pastikan nama tab & kolom di Code.gs sudah benar.', 'error');
         } else {
           select.innerHTML = '<option value="">-- Pilih Nama Lengkap --</option>';
           names.forEach(name => {
@@ -844,66 +690,18 @@
             select.appendChild(opt);
           });
           if (currentVal) select.value = currentVal;
+          select.classList.remove('is-invalid');
           showAlert('', '');
         }
-
-        allRecap = json.recap || [];
-        renderRecap();
       } catch (err) {
         select.innerHTML = '<option value="">Gagal terhubung ke server</option>';
         showAlert('Tidak bisa memuat data (' + err.message + '). Pastikan Web App sudah di-deploy dengan akses "Anyone".', 'error');
       }
     }
 
-    function renderRecap() {
-      const q = document.getElementById('searchInput').value.toLowerCase().trim();
-      const statusF = document.getElementById('statusFilter').value;
-
-      const filtered = allRecap.filter(item => {
-        const matchQ = !q ||
-          (item.nama || '').toLowerCase().includes(q) ||
-          (item.kategori || '').toLowerCase().includes(q);
-        const matchS = !statusF || item.status === statusF;
-        return matchQ && matchS;
-      });
-
-      document.getElementById('kpiWorkers').textContent = new Set(allRecap.map(r => r.nama)).size;
-      document.getElementById('kpiItems').textContent = allRecap.length;
-      document.getElementById('kpiPending').textContent = allRecap.filter(r => r.status === 'Belum Dicek').length;
-
-      const tbody = document.getElementById('recapTableBody');
-      const cards = document.getElementById('recapCards');
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#8492A6;">Belum ada data yang sesuai.</td></tr>';
-        cards.innerHTML = '<p style="text-align:center;color:#8492A6;font-size:0.88rem;">Belum ada data yang sesuai.</p>';
-        return;
-      }
-
-      const getBadge = (st) => {
-        if (st === 'Selesai') return 'badge-done';
-        if (st === 'Perlu Revisi') return 'badge-rev';
-        return 'badge-pending';
-      };
-
-      tbody.innerHTML = filtered.map(r => `<tr>
-        <td>${escapeHtml(r.timestamp)}</td>
-        <td><strong>${escapeHtml(r.nama)}</strong></td>
-        <td>${escapeHtml(r.kategori)}</td>
-        <td>${escapeHtml(r.dataBaru)}</td>
-        <td><span class="badge ${getBadge(r.status)}">${escapeHtml(r.status)}</span></td>
-      </tr>`).join('');
-
-      cards.innerHTML = filtered.map(r => `<div class="recap-item">
-        <div class="recap-item-top">
-          <strong>${escapeHtml(r.nama)}</strong>
-          <span class="badge ${getBadge(r.status)}">${escapeHtml(r.status)}</span>
-        </div>
-        <div style="font-size:0.8rem;color:#8492A6;font-weight:700;">${escapeHtml(r.kategori)}</div>
-        <div style="font-size:0.9rem;font-weight:700;margin:3px 0;">${escapeHtml(r.dataBaru)}</div>
-        <div style="font-size:0.74rem;color:#9AA5B1;">${escapeHtml(r.timestamp)}</div>
-      </div>`).join('');
-    }
+    document.getElementById('namaSelect').addEventListener('change', (e) => {
+      e.target.classList.toggle('is-invalid', !e.target.value);
+    });
 
     function escapeHtml(str) {
       return String(str || '')
@@ -917,64 +715,59 @@
       e.preventDefault();
       showAlert('', '');
 
-      const nama = document.getElementById('namaSelect').value.trim();
+      const namaSelect = document.getElementById('namaSelect');
+      const nama = namaSelect.value.trim();
       if (!nama) {
+        namaSelect.classList.add('is-invalid');
         showAlert('Silakan pilih Nama Lengkap terlebih dahulu.', 'error');
-        document.getElementById('namaSelect').focus();
+        namaSelect.focus();
         return;
       }
 
       const rows = Array.from(document.querySelectorAll('#rowsContainer .update-row'));
       const updates = [];
+      let hasError = false;
+      let firstInvalidEl = null;
 
       for (const row of rows) {
         const kategori = row.querySelector('.cat-select').value;
         const valEl = row.querySelector('.val-input');
+        const hintEl = row.querySelector('.format-hint');
         const nilai = valEl ? valEl.value.trim() : '';
 
-        if (!kategori && !nilai) continue; // Lewati baris kosong
+        if (!kategori && !nilai) continue;
+
         if (!kategori) {
           showAlert('Ada baris yang sudah diisi jawaban tetapi kategorinya belum dipilih.', 'error');
-          return;
-        }
-        if (!nilai) {
-          showAlert('Nilai baru untuk kategori "' + kategori + '" belum diisi.', 'error');
-          valEl.focus();
+          row.querySelector('.cat-select').focus();
           return;
         }
 
-        // Validasi format baku
         const def = getCatDef(kategori);
-        if (def) {
-          if (def.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nilai)) {
-            showAlert('Format EMAIL tidak valid (contoh: nama@email.com).', 'error');
-            valEl.focus();
-            return;
+        const err = getValidationError(def, nilai);
+        if (err) {
+          hasError = true;
+          valEl.classList.remove('is-valid');
+          valEl.classList.add('is-invalid');
+          if (hintEl) {
+            hintEl.textContent = err;
+            hintEl.className = 'format-hint error-text';
           }
-          if (def.type === 'numeric') {
-            if (!/^\d+$/.test(nilai)) {
-              showAlert('Kategori "' + kategori + '" hanya boleh berisi angka.', 'error');
-              valEl.focus();
-              return;
-            }
-            if (def.exactLen && nilai.length !== def.exactLen) {
-              showAlert('Kategori "' + kategori + '" wajib ' + def.exactLen + ' digit angka (sekarang ' + nilai.length + ' digit).', 'error');
-              valEl.focus();
-              return;
-            }
-            if (def.minLen && nilai.length < def.minLen) {
-              showAlert('Kategori "' + kategori + '" minimal ' + def.minLen + ' digit angka.', 'error');
-              valEl.focus();
-              return;
-            }
-          }
+          if (!firstInvalidEl) firstInvalidEl = valEl;
+          continue;
         }
 
         updates.push({ kategori, nilai });
       }
 
+      if (hasError) {
+        showAlert('Masih ada isian yang belum valid (ditandai merah). Silakan perbaiki dulu sebelum mengirim.', 'error');
+        if (firstInvalidEl) firstInvalidEl.focus();
+        return;
+      }
+
       if (updates.length === 0) {
-        showAlert('Silakan isi minimal 1 baris kategori dan jawaban.', 'error');
+        showAlert('Silakan pilih minimal 1 kategori dan isi data barunya.', 'error');
         return;
       }
 
@@ -996,9 +789,9 @@
         }
 
         openSummaryModal(nama, json.timestamp, updates);
-        document.getElementById('namaSelect').value = '';
+        namaSelect.value = '';
+        namaSelect.classList.remove('is-invalid', 'is-valid');
         initDefaultRows();
-        loadData(false);
       } catch (err) {
         showAlert('Gagal mengirim data ke server. Silakan coba lagi.', 'error');
       } finally {
@@ -1019,13 +812,12 @@
       document.getElementById('summaryModal').classList.remove('hidden');
     }
 
-    function closeModal(goToRecap = false) {
+    function closeModal() {
       document.getElementById('summaryModal').classList.add('hidden');
-      if (goToRecap) switchTab('recap');
     }
 
     initDefaultRows();
-    loadData(false);
+    loadNames(false);
   </script>
 </body>
 </html>
