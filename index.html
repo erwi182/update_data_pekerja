@@ -6,24 +6,25 @@
   <title>Pembaruan Data Pekerja</title>
   <style>
     :root {
-      --teal: #78C2C0;
-      --teal-dark: #57A8A6;
-      --teal-soft: #E8F6F5;
-      --pink: #F2B5B5;
-      --pink-soft: #FDECEC;
-      --pink-dark: #D47F7F;
-      --cream: #FFF6D8;
-      --bg: #F4FAF9;
-      --card: #FFFFFF;
-      --text: #2D3748;
-      --muted: #8492A6;
-      --border: #E2ECEB;
-      --error: #DC2626;
-      --error-bg: #FEF2F2;
-      --valid: #16A34A;
-      --valid-bg: #F0FDF4;
-      --radius: 20px;
-      --radius-sm: 14px;
+      --bg: #0b0f17;
+      --bg-glow: #111827;
+      --card: #121826;
+      --surface: #0e1420;
+      --surface-hover: #172033;
+      --border: #243047;
+      --border-focus: #2dd4bf;
+      --accent: #2dd4bf;
+      --accent-dark: #14b8a6;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --text: #f1f5f9;
+      --muted: #8b9bb4;
+      --error: #f87171;
+      --error-bg: rgba(248, 113, 113, 0.1);
+      --valid: #4ade80;
+      --valid-bg: rgba(74, 222, 128, 0.1);
+      --danger-soft: rgba(248, 113, 113, 0.12);
+      --radius: 14px;
+      --radius-sm: 10px;
     }
 
     * {
@@ -34,113 +35,114 @@
     }
 
     body {
-      background: linear-gradient(180deg, #E5F4F3 0%, #F8FCFC 100%);
+      background:
+        radial-gradient(circle at top right, rgba(45, 212, 191, 0.08), transparent 40%),
+        radial-gradient(circle at bottom left, rgba(99, 102, 241, 0.07), transparent 45%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 24px 14px 48px;
+      padding: 16px 12px 28px;
+      line-height: 1.4;
     }
 
     .app-shell {
-      max-width: 720px;
+      max-width: 680px;
       margin: 0 auto;
     }
 
     .hero {
-      text-align: center;
-      padding: 12px 10px 22px;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--cream);
-      color: #8A6D1F;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      letter-spacing: 0.3px;
+      text-align: left;
+      padding: 4px 2px 14px;
     }
 
     .hero h1 {
-      font-size: 1.55rem;
+      font-size: 1.35rem;
       font-weight: 800;
-      color: var(--text);
       letter-spacing: -0.3px;
+      color: var(--text);
     }
 
     .hero p {
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       color: var(--muted);
-      margin-top: 6px;
+      margin-top: 2px;
     }
 
     .card {
       background: var(--card);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: 0 10px 28px rgba(45, 55, 72, 0.05);
-      border: 1px solid rgba(226, 236, 235, 0.7);
-      margin-bottom: 16px;
+      padding: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      margin-bottom: 10px;
     }
 
     .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
       gap: 8px;
     }
 
     .card-title {
-      font-size: 1rem;
-      font-weight: 800;
+      font-size: 0.92rem;
+      font-weight: 700;
       color: var(--text);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .step-dot {
-      width: 26px;
-      height: 26px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      background: var(--pink-soft);
-      color: var(--pink-dark);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(45, 212, 191, 0.3);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.8rem;
+      font-size: 0.74rem;
       font-weight: 800;
       flex-shrink: 0;
     }
 
     select, input {
       width: 100%;
-      min-height: 46px;
-      padding: 10px 14px;
-      border: 1.5px solid var(--border);
+      min-height: 40px;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      font-size: 0.92rem;
-      background: #FCFDFD;
+      font-size: 0.88rem;
+      background: var(--surface);
       color: var(--text);
       outline: none;
-      transition: all 0.2s;
+      transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+      color-scheme: dark;
+    }
+
+    select::placeholder, input::placeholder {
+      color: #5b6b86;
     }
 
     select:focus, input:focus {
-      border-color: var(--teal);
-      background: #FFFFFF;
-      box-shadow: 0 0 0 4px rgba(120, 194, 192, 0.18);
+      border-color: var(--border-focus);
+      background: var(--surface-hover);
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.15);
+    }
+
+    select:disabled, input:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
     /* Visual Validasi Real-Time */
     input.is-invalid, select.is-invalid {
       border-color: var(--error) !important;
       background: var(--error-bg) !important;
-      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12) !important;
+      box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.16) !important;
     }
 
     input.is-valid, select.is-valid {
@@ -150,57 +152,55 @@
 
     .alert {
       display: none;
-      padding: 12px 16px;
+      padding: 10px 12px;
       border-radius: var(--radius-sm);
-      font-size: 0.86rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      margin-bottom: 14px;
-      line-height: 1.4;
+      margin-bottom: 10px;
+      line-height: 1.35;
     }
 
     .alert.error {
       display: block;
-      background: var(--pink-soft);
-      color: #B44D4D;
-      border: 1px solid #F7CECE;
+      background: var(--error-bg);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.35);
     }
 
     .alert.info {
       display: block;
-      background: var(--teal-soft);
-      color: #2E7D7B;
-      border: 1px solid #CBEAE8;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(45, 212, 191, 0.3);
     }
 
     .rows-container {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-top: 6px;
+      gap: 8px;
     }
 
     .update-row {
       display: grid;
       grid-template-columns: 1fr 1.25fr auto;
-      gap: 10px;
+      gap: 8px;
       align-items: start;
-      background: #F9FCFC;
-      padding: 12px;
-      border-radius: 16px;
+      background: rgba(14, 20, 32, 0.7);
+      padding: 8px;
+      border-radius: 12px;
       border: 1px solid var(--border);
     }
 
     .row-input-wrap {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     .format-hint {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--muted);
-      padding-left: 4px;
-      transition: color 0.15s;
+      padding-left: 2px;
     }
 
     .format-hint.error-text {
@@ -220,85 +220,102 @@
     }
 
     .pw-box input {
-      padding-right: 64px;
+      padding-right: 58px;
     }
 
     .pw-toggle {
       position: absolute;
-      right: 8px;
-      border: none;
-      background: var(--cream);
-      color: #7D6217;
-      font-size: 0.74rem;
+      right: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--accent);
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 8px;
+      padding: 4px 8px;
+      border-radius: 7px;
       cursor: pointer;
     }
 
     .btn-remove-row {
-      width: 38px;
-      height: 46px;
-      border: none;
-      background: var(--pink-soft);
-      color: var(--pink-dark);
-      border-radius: 12px;
+      width: 36px;
+      height: 40px;
+      border: 1px solid rgba(248, 113, 113, 0.25);
+      background: var(--danger-soft);
+      color: var(--error);
+      border-radius: var(--radius-sm);
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.15s;
+      transition: background 0.15s;
     }
 
-    .btn-remove-row:hover { background: #FADADA; }
+    .btn-remove-row:hover {
+      background: rgba(248, 113, 113, 0.22);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
 
     .btn-add-row {
-      margin-top: 14px;
-      width: 100%;
-      min-height: 44px;
-      border: 1.5px dashed var(--teal);
-      background: var(--teal-soft);
-      color: var(--teal-dark);
+      min-height: 42px;
+      border: 1px dashed rgba(45, 212, 191, 0.45);
+      background: var(--accent-soft);
+      color: var(--accent);
       border-radius: var(--radius-sm);
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: background 0.18s;
     }
 
-    .btn-add-row:hover { background: #DDF0EF; }
+    .btn-add-row:hover {
+      background: rgba(45, 212, 191, 0.2);
+    }
 
     .btn-submit {
-      width: 100%;
-      min-height: 52px;
-      background: var(--teal);
-      color: #FFFFFF;
+      min-height: 42px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #062825;
       border: none;
-      border-radius: 16px;
-      font-size: 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
       font-weight: 800;
-      letter-spacing: 0.2px;
       cursor: pointer;
-      margin-top: 14px;
-      box-shadow: 0 8px 20px rgba(120, 194, 192, 0.4);
-      transition: all 0.2s;
+      transition: opacity 0.18s, transform 0.1s;
     }
 
-    .btn-submit:hover { background: var(--teal-dark); }
-    .btn-submit:disabled { background: #B8C7C7; box-shadow: none; cursor: not-allowed; }
+    .btn-submit:hover { opacity: 0.92; }
+    .btn-submit:active { transform: scale(0.99); }
+    .btn-submit:disabled {
+      background: #2b384e;
+      color: #7c8ca6;
+      cursor: not-allowed;
+    }
 
-    .btn-soft {
-      min-height: 36px;
-      padding: 0 12px;
-      border: none;
-      border-radius: 10px;
-      background: var(--cream);
-      color: #6E5614;
+    .btn-reset {
+      min-height: 30px;
+      padding: 0 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--muted);
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .btn-reset:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--surface-hover);
     }
 
     .hidden { display: none !important; }
@@ -307,47 +324,48 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(45, 55, 72, 0.45);
-      backdrop-filter: blur(4px);
+      background: rgba(5, 8, 15, 0.72);
+      backdrop-filter: blur(5px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
       z-index: 999;
     }
 
     .modal-box {
-      background: #FFFFFF;
+      background: var(--card);
+      border: 1px solid var(--border);
       width: 100%;
-      max-width: 440px;
-      border-radius: 24px;
-      padding: 24px;
+      max-width: 420px;
+      border-radius: 18px;
+      padding: 20px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(45, 55, 72, 0.18);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
       max-height: 85vh;
       overflow-y: auto;
     }
 
     .check-circle {
-      width: 60px;
-      height: 60px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      background: var(--pink-soft);
-      color: var(--pink-dark);
-      font-size: 1.8rem;
+      background: var(--valid-bg);
+      color: var(--valid);
+      font-size: 1.4rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 12px;
-      border: 3px solid var(--pink);
+      margin: 0 auto 10px;
+      border: 2px solid rgba(74, 222, 128, 0.4);
     }
 
     .summary-list {
       text-align: left;
-      margin: 16px 0;
-      background: #F9FCFC;
-      border-radius: 14px;
-      padding: 4px 14px;
+      margin: 12px 0 14px;
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 2px 12px;
       border: 1px solid var(--border);
     }
 
@@ -355,26 +373,26 @@
       display: flex;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid #EEF4F4;
-      font-size: 0.86rem;
+      padding: 8px 0;
+      border-bottom: 1px solid #1d273b;
+      font-size: 0.82rem;
     }
 
     .summary-row:last-child { border-bottom: none; }
-    .summary-row .cat { color: var(--muted); font-weight: 700; }
-    .summary-row .val { color: var(--text); font-weight: 800; text-align: right; word-break: break-word; }
+    .summary-row .cat { color: var(--muted); font-weight: 600; }
+    .summary-row .val { color: var(--text); font-weight: 700; text-align: right; word-break: break-word; }
 
     @media (max-width: 640px) {
-      .update-row { grid-template-columns: 1fr; }
-      .btn-remove-row { width: 100%; height: 38px; font-size: 0.82rem; }
+      .update-row { grid-template-columns: 1fr; padding: 10px; }
+      .btn-remove-row { width: 100%; height: 34px; font-size: 0.78rem; }
       .btn-remove-row::after { content: ' Hapus Baris'; }
+      .action-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
     <div class="hero">
-      <div class="hero-badge">PORTAL DATA PEKERJA</div>
       <h1>Pembaruan Data</h1>
       <p>Pilih nama kamu, lalu pilih kategori data yang ingin di perbarui</p>
     </div>
@@ -385,7 +403,7 @@
       <div class="card">
         <div class="card-header">
           <div class="card-title"><span class="step-dot">1</span> Nama Lengkap</div>
-          <button type="button" class="btn-soft" onclick="loadNames(true)">Muat Ulang</button>
+          <button type="button" class="btn-reset" onclick="resetForm()">Reset</button>
         </div>
         <select id="namaSelect" required>
           <option value="">Memuat daftar nama...</option>
@@ -399,8 +417,10 @@
 
         <div class="rows-container" id="rowsContainer"></div>
 
-        <button type="button" class="btn-add-row" id="addRowBtn" onclick="addUpdateRow()">+ Tambah Baris Lain</button>
-        <button type="submit" class="btn-submit" id="submitBtn">Kirim Pembaruan</button>
+        <div class="action-row">
+          <button type="button" class="btn-add-row" id="addRowBtn" onclick="addUpdateRow()">+ Tambah Baris</button>
+          <button type="submit" class="btn-submit" id="submitBtn">Kirim Pembaruan</button>
+        </div>
       </div>
     </form>
   </div>
@@ -410,9 +430,9 @@
     <div class="modal-box">
       <div class="check-circle">✓</div>
       <h3>Update Berhasil!</h3>
-      <p id="modalMeta" style="font-size:0.84rem;color:#8492A6;margin-top:4px;"></p>
+      <p id="modalMeta" style="font-size:0.8rem;color:#8b9bb4;margin-top:3px;"></p>
       <div class="summary-list" id="modalSummaryList"></div>
-      <button type="button" class="btn-submit" style="margin-top:0;min-height:46px;font-size:0.92rem;" onclick="closeModal()">Selesai</button>
+      <button type="button" class="btn-submit" style="width:100%;" onclick="closeModal()">Selesai</button>
     </div>
   </div>
 
@@ -456,7 +476,6 @@
       el.className = msg ? 'alert ' + type : 'alert';
     }
 
-    // Fungsi validasi baku per kategori -> mengembalikan pesan error (string) atau null jika valid
     function getValidationError(def, value) {
       if (!def) return null;
       const v = value.trim();
@@ -487,7 +506,6 @@
       return null;
     }
 
-    // Terapkan warna merah/hijau dan teks keterangan langsung di bawah kolom
     function validateFieldVisual(inputEl, hintEl, def) {
       const val = inputEl.value.trim();
 
@@ -520,6 +538,15 @@
       addUpdateRow();
       addUpdateRow();
       addUpdateRow();
+    }
+
+    function resetForm() {
+      const namaSelect = document.getElementById('namaSelect');
+      namaSelect.value = '';
+      namaSelect.classList.remove('is-invalid', 'is-valid');
+      showAlert('', '');
+      initDefaultRows();
+      loadNames(false);
     }
 
     function refreshCategoryOptions() {
