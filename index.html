@@ -1084,7 +1084,10 @@
 
         <div class="admin-toolbar">
           <div class="card-title">Daftar Pengajuan</div>
-          <button type="button" id="refreshAdminBtn" class="nav-btn" onclick="refreshAdminLogs()">Refresh</button>
+          <div class="nav-group">
+            <button type="button" id="clearAdminBtn" class="nav-btn danger" onclick="openClearConfirmModal()" disabled>Clear</button>
+            <button type="button" id="refreshAdminBtn" class="nav-btn" onclick="refreshAdminLogs()">Refresh</button>
+          </div>
         </div>
 
         <div id="adminLogTree" class="log-tree"></div>
@@ -1162,6 +1165,18 @@
       <h2 style="color:var(--py-red);">Format Tidak Valid</h2>
       <p id="errorInfoText" style="color:var(--text-bright);"></p>
       <button type="button" class="btn-cancel" style="width:100%;" onclick="closeErrorInfoModal()">Tutup</button>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI CLEAR LOG -->
+  <div id="clearConfirmModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h2>Konfirmasi Clear Log</h2>
+      <p id="clearConfirmText">Hapus semua log yang sudah ditindak (Disetujui / Ditolak)? Data "Belum Dicek" tidak akan dihapus.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-confirm-danger" onclick="confirmClearProcessedLogs()">Ya</button>
+        <button type="button" class="btn-cancel" onclick="closeClearConfirmModal()">Batal</button>
+      </div>
     </div>
   </div>
 
@@ -1873,11 +1888,37 @@
       document.getElementById('statApproved').textContent = approved;
       document.getElementById('statRejected').textContent = rejected;
 
+      const clearBtn = document.getElementById('clearAdminBtn');
+      if (clearBtn) {
+        clearBtn.disabled = (approved + rejected) === 0;
+      }
+
       document.getElementById('adminLogTree').innerHTML = buildAdminTreeHtml(logs);
 
       if (!document.getElementById('adminListModal').classList.contains('hidden')) {
         renderAdminOverlay();
       }
+    }
+
+    function openClearConfirmModal() {
+      const logs = getLogs();
+      const processedCount = logs.filter(l => l.status === 'Disetujui' || l.status === 'Ditolak').length;
+      if (processedCount === 0) return;
+      document.getElementById('clearConfirmText').textContent =
+        `Hapus ${processedCount} data yang sudah ditindak (Disetujui / Ditolak)? Data "Belum Dicek" akan tetap disimpan.`;
+      document.getElementById('clearConfirmModal').classList.remove('hidden');
+    }
+
+    function closeClearConfirmModal() {
+      document.getElementById('clearConfirmModal').classList.add('hidden');
+    }
+
+    function confirmClearProcessedLogs() {
+      closeClearConfirmModal();
+      const logs = getLogs();
+      const remaining = logs.filter(l => l.status === 'Belum Dicek');
+      saveLogs(remaining);
+      renderAdminLogs();
     }
 
     function toggleLogName(nama) {
