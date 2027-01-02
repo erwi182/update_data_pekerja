@@ -3,146 +3,254 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pembaruan Data Pekerja</title>
+  <title>PJLP_CEMPUT - Update Data Pekerja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0f17;
-      --bg-glow: #111827;
-      --card: #121826;
-      --surface: #0e1420;
-      --surface-hover: #172033;
-      --border: #243047;
-      --border-focus: #2dd4bf;
-      --accent: #2dd4bf;
-      --accent-dark: #14b8a6;
-      --accent-soft: rgba(45, 212, 191, 0.12);
-      --text: #f1f5f9;
-      --muted: #8b9bb4;
-      --error: #f87171;
-      --error-bg: rgba(248, 113, 113, 0.1);
-      --valid: #4ade80;
-      --valid-bg: rgba(74, 222, 128, 0.1);
-      --danger-soft: rgba(248, 113, 113, 0.12);
-      --radius: 14px;
-      --radius-sm: 10px;
+      --bg: #1e2127;
+      --bg-panel: #21252b;
+      --card: #282c34;
+      --surface: #1b1e23;
+      --surface-hover: #2c313a;
+      --border: #3a3f4b;
+      --border-focus: #61afef;
+      --text: #abb2bf;
+      --text-bright: #e6efff;
+      --muted: #6c7689;
+      --py-blue: #61afef;
+      --py-yellow: #e5c07b;
+      --py-green: #98c379;
+      --py-red: #e06c75;
+      --py-purple: #c678dd;
+      --py-cyan: #56b6c2;
+      --accent: #61afef;
+      --accent-soft: rgba(97, 175, 239, 0.14);
+      --valid: #98c379;
+      --valid-bg: rgba(152, 195, 121, 0.12);
+      --error: #e06c75;
+      --error-bg: rgba(224, 108, 117, 0.12);
+      --warn: #e5c07b;
+      --warn-bg: rgba(229, 192, 123, 0.12);
+      --radius: 10px;
+      --radius-sm: 6px;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     body {
-      background:
-        radial-gradient(circle at top right, rgba(45, 212, 191, 0.08), transparent 40%),
-        radial-gradient(circle at bottom left, rgba(99, 102, 241, 0.07), transparent 45%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 16px 12px 28px;
+      padding: 12px 10px 36px;
       line-height: 1.4;
+      font-size: 13px;
     }
 
+    .hidden { display: none !important; }
+
     .app-shell {
-      max-width: 680px;
+      max-width: 780px;
       margin: 0 auto;
     }
 
+    /* Sticky Topbar + Step 1 + Header Step 2 */
+    .sticky-top-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      padding-top: 2px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(58, 63, 75, 0.45);
+      margin-bottom: 8px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      margin-bottom: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--text-bright);
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--py-green);
+      box-shadow: 0 0 8px rgba(152, 195, 121, 0.7);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .nav-btn:hover {
+      filter: brightness(1.15);
+      border-color: var(--py-blue);
+      box-shadow: 0 0 10px rgba(97, 175, 239, 0.25);
+    }
+
+    .nav-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--py-blue);
+      color: var(--py-blue);
+    }
+
+    .nav-btn.danger {
+      border-color: rgba(224, 108, 117, 0.45);
+      color: var(--py-red);
+    }
+
+    .nav-btn.danger:hover {
+      border-color: var(--py-red);
+      box-shadow: 0 0 10px rgba(224, 108, 117, 0.3);
+    }
+
     .hero {
-      text-align: left;
-      padding: 4px 2px 14px;
+      padding: 2px 4px 8px;
     }
 
     .hero h1 {
-      font-size: 1.35rem;
+      font-size: 1.05rem;
       font-weight: 800;
-      letter-spacing: -0.3px;
-      color: var(--text);
+      color: var(--text-bright);
     }
 
     .hero p {
-      font-size: 0.84rem;
+      font-size: 0.74rem;
       color: var(--muted);
-      margin-top: 2px;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-      margin-bottom: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
     }
 
     .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
       gap: 8px;
+      margin-bottom: 6px;
     }
 
     .card-title {
-      font-size: 0.92rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      color: var(--text);
+      color: var(--text-bright);
       display: flex;
       align-items: center;
       gap: 7px;
     }
 
     .step-dot {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
+      padding: 1px 6px;
+      border-radius: 5px;
       background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(45, 212, 191, 0.3);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.74rem;
+      color: var(--py-blue);
+      border: 1px solid rgba(97, 175, 239, 0.35);
+      font-size: 0.68rem;
       font-weight: 800;
-      flex-shrink: 0;
+    }
+
+    .alert {
+      display: none;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .alert.error {
+      display: block;
+      background: var(--error-bg);
+      color: var(--py-red);
+      border: 1px solid rgba(224, 108, 117, 0.45);
+    }
+
+    .alert.info {
+      display: block;
+      background: var(--accent-soft);
+      color: var(--py-blue);
+      border: 1px solid rgba(97, 175, 239, 0.4);
     }
 
     select, input {
       width: 100%;
-      min-height: 40px;
-      padding: 8px 11px;
+      min-height: 32px;
+      padding: 4px 8px;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      font-size: 0.88rem;
+      font-size: 13px;
       background: var(--surface);
-      color: var(--text);
+      color: var(--text-bright);
       outline: none;
-      transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
       color-scheme: dark;
     }
 
-    select::placeholder, input::placeholder {
-      color: #5b6b86;
+    select.is-placeholder,
+    select.is-placeholder option[value=""] {
+      color: rgba(171, 178, 191, 0.42);
+    }
+
+    select option {
+      color: var(--text-bright);
+      background: var(--surface);
+    }
+
+    input::placeholder {
+      color: rgba(171, 178, 191, 0.42);
     }
 
     select:focus, input:focus {
-      border-color: var(--border-focus);
+      border-color: var(--py-blue);
       background: var(--surface-hover);
-      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.15);
+      box-shadow: 0 0 0 2px rgba(97, 175, 239, 0.18);
     }
 
     select:disabled, input:disabled {
-      opacity: 0.55;
+      opacity: 0.5;
       cursor: not-allowed;
-    }
-
-    /* Visual Validasi Real-Time */
-    input.is-invalid, select.is-invalid {
-      border-color: var(--error) !important;
-      background: var(--error-bg) !important;
-      box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.16) !important;
     }
 
     input.is-valid, select.is-valid {
@@ -150,701 +258,1768 @@
       background: var(--valid-bg) !important;
     }
 
-    .alert {
-      display: none;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 10px;
-      line-height: 1.35;
+    input.is-invalid, select.is-invalid {
+      border-color: var(--error) !important;
+      background: var(--error-bg) !important;
     }
 
-    .alert.error {
-      display: block;
-      background: var(--error-bg);
-      color: #fca5a5;
-      border: 1px solid rgba(248, 113, 113, 0.35);
-    }
-
-    .alert.info {
-      display: block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(45, 212, 191, 0.3);
-    }
-
-    .rows-container {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .update-row {
-      display: grid;
-      grid-template-columns: 1fr 1.25fr auto;
-      gap: 8px;
-      align-items: start;
-      background: rgba(14, 20, 32, 0.7);
-      padding: 8px;
-      border-radius: 12px;
+    .btn-reset {
+      padding: 3px 9px;
       border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--py-red);
+      font-weight: 700;
+      font-size: 0.72rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
     }
 
-    .row-input-wrap {
+    .btn-reset:hover:not(:disabled) {
+      filter: brightness(1.18);
+      border-color: var(--py-red);
+      box-shadow: 0 0 10px rgba(224, 108, 117, 0.3);
+    }
+
+    .btn-reset:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      color: var(--muted);
+    }
+
+    /* Accordion Kategori */
+    .accordion-list {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 6px;
     }
 
-    .format-hint {
-      font-size: 0.7rem;
-      color: var(--muted);
-      padding-left: 2px;
+    .acc-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel);
+      overflow: hidden;
+      transition: border-color 0.15s, opacity 0.15s;
     }
 
-    .format-hint.error-text {
-      color: var(--error);
-      font-weight: 600;
+    .acc-item.is-open {
+      border-color: var(--py-blue);
     }
 
-    .format-hint.valid-text {
-      color: var(--valid);
-      font-weight: 600;
+    .acc-item.is-saved {
+      border-color: rgba(152, 195, 121, 0.55);
     }
 
-    .pw-box {
-      position: relative;
+    .acc-item.is-locked {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .acc-header {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--bg-panel);
+      cursor: pointer;
+      user-select: none;
     }
 
-    .pw-box input {
-      padding-right: 58px;
+    .acc-header-left {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-bright);
+    }
+
+    .acc-item.is-open .acc-header-left {
+      color: var(--py-blue);
+    }
+
+    .acc-item.is-saved .acc-header-left {
+      color: var(--py-green);
+    }
+
+    .acc-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .acc-count {
+      font-size: 0.72rem;
+      color: var(--py-cyan);
+    }
+
+    .btn-acc {
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+    }
+
+    .btn-acc:hover:not(:disabled) {
+      filter: brightness(1.18);
+    }
+
+    .btn-acc-open {
+      background: var(--surface);
+      color: var(--py-cyan);
+      border-color: rgba(86, 182, 194, 0.45);
+    }
+
+    .btn-acc-open:hover:not(:disabled) {
+      box-shadow: 0 0 8px rgba(86, 182, 194, 0.3);
+    }
+
+    .btn-acc-ok {
+      background: var(--py-green);
+      color: #161b14;
+      border-color: var(--py-green);
+    }
+
+    .btn-acc-ok:hover:not(:disabled) {
+      box-shadow: 0 0 10px rgba(152, 195, 121, 0.45);
+    }
+
+    .btn-acc-ok:disabled {
+      background: #3a3f4b;
+      color: #7c8496;
+      border-color: #3a3f4b;
+      cursor: not-allowed;
+    }
+
+    .btn-acc-edit {
+      background: var(--accent-soft);
+      color: var(--py-blue);
+      border-color: rgba(97, 175, 239, 0.45);
+    }
+
+    .acc-body {
+      display: none;
+      padding: 8px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .acc-item.is-open .acc-body {
+      display: flex;
+    }
+
+    /* Compact 1-Line Responsive Form Row */
+    .field-row {
+      display: grid;
+      grid-template-columns: 245px 1fr;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel);
+    }
+
+    .field-row.is-active {
+      border-color: rgba(97, 175, 239, 0.45);
+    }
+
+    .field-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-bright);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .field-control {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      position: relative;
+      width: 100%;
+    }
+
+    .btn-err-info {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--py-red);
+      background: var(--error-bg);
+      color: var(--py-red);
+      font-weight: 800;
+      font-size: 0.76rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .btn-err-info:hover {
+      filter: brightness(1.2);
+      box-shadow: 0 0 8px rgba(224, 108, 117, 0.4);
     }
 
     .pw-toggle {
       position: absolute;
-      right: 6px;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
       border: 1px solid var(--border);
       background: var(--card);
-      color: var(--accent);
-      font-size: 0.7rem;
+      color: var(--py-blue);
+      font-size: 0.65rem;
       font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 7px;
+      padding: 2px 6px;
+      border-radius: 4px;
       cursor: pointer;
     }
 
-    .btn-remove-row {
-      width: 36px;
-      height: 40px;
-      border: 1px solid rgba(248, 113, 113, 0.25);
-      background: var(--danger-soft);
-      color: var(--error);
-      border-radius: var(--radius-sm);
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
+    .pw-toggle.shifted {
+      right: 34px;
+    }
+
+    .pw-input {
+      padding-right: 52px;
+    }
+
+    .recap-bar {
       display: flex;
       align-items: center;
-      justify-content: center;
-      transition: background 0.15s;
-    }
-
-    .btn-remove-row:hover {
-      background: rgba(248, 113, 113, 0.22);
-    }
-
-    .action-row {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .btn-add-row {
-      min-height: 42px;
-      border: 1px dashed rgba(45, 212, 191, 0.45);
-      background: var(--accent-soft);
-      color: var(--accent);
+      justify-content: space-between;
+      padding: 8px 10px;
+      margin-top: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.18s;
+      font-size: 0.74rem;
     }
 
-    .btn-add-row:hover {
-      background: rgba(45, 212, 191, 0.2);
+    .recap-counts {
+      color: var(--py-yellow);
+      font-weight: 700;
     }
 
     .btn-submit {
-      min-height: 42px;
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
-      color: #062825;
+      width: 100%;
+      margin-top: 8px;
+      min-height: 38px;
       border: none;
       border-radius: var(--radius-sm);
-      font-size: 0.9rem;
+      background: var(--py-blue);
+      color: #12171f;
+      font-size: 0.84rem;
       font-weight: 800;
       cursor: pointer;
-      transition: opacity 0.18s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.16s ease;
     }
 
-    .btn-submit:hover { opacity: 0.92; }
-    .btn-submit:active { transform: scale(0.99); }
+    .btn-submit:hover:not(:disabled) {
+      filter: brightness(1.12);
+      box-shadow: 0 0 14px rgba(97, 175, 239, 0.4);
+    }
+
     .btn-submit:disabled {
-      background: #2b384e;
-      color: #7c8ca6;
+      background: #3a3f4b;
+      color: #7c8496;
       cursor: not-allowed;
     }
 
-    .btn-reset {
-      min-height: 30px;
-      padding: 0 11px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+    .spinner {
+      width: 13px;
+      height: 13px;
+      border: 2px solid rgba(18, 23, 31, 0.25);
+      border-top-color: currentColor;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Admin View */
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .stat-card {
       background: var(--surface);
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      text-align: center;
       cursor: pointer;
-      transition: all 0.18s;
+      transition: all 0.16s ease;
     }
 
-    .btn-reset:hover {
-      color: var(--text);
-      border-color: var(--accent);
-      background: var(--surface-hover);
+    .stat-card:hover {
+      filter: brightness(1.15);
+      border-color: var(--py-blue);
     }
 
-    .hidden { display: none !important; }
+    .stat-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
 
-    /* Modal Ringkasan */
+    .stat-val.total { color: var(--py-blue); }
+    .stat-val.pending { color: var(--py-yellow); }
+    .stat-val.approved { color: var(--py-green); }
+    .stat-val.rejected { color: var(--py-red); }
+
+    .stat-lbl {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .admin-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .log-tree {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .log-name-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel);
+      overflow: hidden;
+    }
+
+    .log-name-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--bg-panel);
+      cursor: pointer;
+    }
+
+    .log-name-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .log-name-text {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-bright);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .log-meta-pill {
+      font-size: 0.66rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--py-cyan);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .log-name-body {
+      display: none;
+      padding: 6px 8px 8px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .log-name-card.is-open .log-name-body {
+      display: flex;
+    }
+
+    .log-cat-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel);
+      overflow: hidden;
+    }
+
+    .log-cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      cursor: pointer;
+    }
+
+    .log-cat-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--py-yellow);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .log-cat-body {
+      display: none;
+      padding: 6px 8px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .log-cat-card.is-open .log-cat-body {
+      display: flex;
+    }
+
+    .log-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-panel);
+    }
+
+    .log-item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .log-item-field {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-bright);
+    }
+
+    .log-item-val {
+      font-size: 0.74rem;
+      color: var(--py-green);
+      word-break: break-word;
+    }
+
+    .log-item-time {
+      font-size: 0.66rem;
+      color: var(--muted);
+    }
+
+    .status-action-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .status-select {
+      width: 148px;
+      min-height: 28px;
+      padding: 2px 6px;
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+
+    .status-select.is-approve {
+      border-color: var(--py-green);
+      color: var(--py-green);
+      background: var(--valid-bg);
+    }
+
+    .status-select.is-reject {
+      border-color: var(--py-red);
+      color: var(--py-red);
+      background: var(--error-bg);
+    }
+
+    .status-select.is-mixed {
+      border-style: dashed;
+      border-color: var(--py-yellow);
+      color: var(--py-yellow);
+      background: var(--warn-bg);
+    }
+
+    /* Overlay Daftar Filter Admin */
+    .modal-box.modal-wide {
+      max-width: 720px;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .overlay-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+
+    .overlay-scroll {
+      overflow-y: auto;
+      padding-right: 2px;
+      flex: 1;
+    }
+
+    .stat-card.is-active-pending {
+      border-color: var(--py-yellow);
+      box-shadow: 0 0 10px rgba(229, 192, 123, 0.28);
+      background: var(--warn-bg);
+    }
+
+    .stat-card.is-active-approved {
+      border-color: var(--py-green);
+      box-shadow: 0 0 10px rgba(152, 195, 121, 0.28);
+      background: var(--valid-bg);
+    }
+
+    .stat-card.is-active-rejected {
+      border-color: var(--py-red);
+      box-shadow: 0 0 10px rgba(224, 108, 117, 0.28);
+      background: var(--error-bg);
+    }
+
+    .status-select.is-mixed {
+      border-style: dashed;
+      border-color: var(--py-yellow);
+      color: var(--py-yellow);
+      background: var(--warn-bg);
+    }
+
+    .btn-icon-send {
+      width: 28px;
+      height: 28px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-bright);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .btn-icon-send:hover {
+      filter: brightness(1.18);
+    }
+
+    .btn-icon-send.approve {
+      background: var(--py-green);
+      color: #161b14;
+      border-color: var(--py-green);
+    }
+
+    .btn-icon-send.reject {
+      background: var(--py-red);
+      color: #1f1112;
+      border-color: var(--py-red);
+    }
+
+    .btn-icon-send.optional {
+      background: var(--py-yellow);
+      color: #1f1b11;
+      border-color: var(--py-yellow);
+    }
+
+    .btn-icon-send.done {
+      background: var(--valid-bg);
+      color: var(--py-green);
+      border-color: var(--py-green);
+      cursor: default;
+    }
+
+    .btn-icon-send.done-reject {
+      background: var(--error-bg);
+      color: var(--py-red);
+      border-color: var(--py-red);
+      cursor: default;
+    }
+
+    .badge {
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge.ditolak {
+      background: var(--error-bg);
+      color: var(--py-red);
+      border: 1px solid rgba(224, 108, 117, 0.45);
+    }
+
+    .badge.selesai {
+      background: var(--valid-bg);
+      color: var(--py-green);
+      border: 1px solid rgba(152, 195, 121, 0.45);
+    }
+
+    /* Modals — Fixed on Top */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 15, 0.72);
-      backdrop-filter: blur(5px);
+      background: rgba(15, 17, 21, 0.78);
+      backdrop-filter: blur(4px);
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      padding: 14px;
+      padding: 24px 12px 16px;
       z-index: 999;
+      overflow-y: auto;
     }
 
     .modal-box {
       background: var(--card);
       border: 1px solid var(--border);
       width: 100%;
-      max-width: 420px;
-      border-radius: 18px;
-      padding: 20px;
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      max-height: 85vh;
-      overflow-y: auto;
-    }
-
-    .check-circle {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: var(--valid-bg);
-      color: var(--valid);
-      font-size: 1.4rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 10px;
-      border: 2px solid rgba(74, 222, 128, 0.4);
-    }
-
-    .summary-list {
-      text-align: left;
-      margin: 12px 0 14px;
-      background: var(--surface);
+      max-width: 400px;
       border-radius: 12px;
-      padding: 2px 12px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-box h2 {
+      font-size: 0.96rem;
+      color: var(--text-bright);
+      margin-bottom: 6px;
+    }
+
+    .modal-box p {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .modal-field {
+      margin-bottom: 10px;
+    }
+
+    .modal-field label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-confirm-danger {
+      min-height: 36px;
+      border: 1px solid var(--py-red);
+      border-radius: var(--radius-sm);
+      background: var(--py-red);
+      color: #1e1213;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-confirm-danger:hover {
+      filter: brightness(1.15);
+      box-shadow: 0 0 12px rgba(224, 108, 117, 0.4);
+    }
+
+    .btn-cancel {
+      min-height: 36px;
       border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text-bright);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
     }
 
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 0;
-      border-bottom: 1px solid #1d273b;
-      font-size: 0.82rem;
+    .btn-cancel:hover {
+      filter: brightness(1.18);
+      border-color: var(--py-blue);
+      box-shadow: 0 0 10px rgba(97, 175, 239, 0.28);
     }
 
-    .summary-row:last-child { border-bottom: none; }
-    .summary-row .cat { color: var(--muted); font-weight: 600; }
-    .summary-row .val { color: var(--text); font-weight: 700; text-align: right; word-break: break-word; }
+    .empty-state {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+    }
 
-    @media (max-width: 640px) {
-      .update-row { grid-template-columns: 1fr; padding: 10px; }
-      .btn-remove-row { width: 100%; height: 34px; font-size: 0.78rem; }
-      .btn-remove-row::after { content: ' Hapus Baris'; }
-      .action-row { grid-template-columns: 1fr; }
+    @media (max-width: 600px) {
+      .field-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .admin-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .status-select {
+        width: 126px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <div class="hero">
-      <h1>Pembaruan Data</h1>
-      <p>Pilih nama kamu, lalu pilih kategori data yang ingin di perbarui</p>
-    </div>
-
-    <div id="globalAlert" class="alert"></div>
-
-    <form id="updateForm" novalidate>
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title"><span class="step-dot">1</span> Nama Lengkap</div>
-          <button type="button" class="btn-reset" onclick="resetForm()">Reset</button>
+    <!-- VIEW PEKERJA -->
+    <section id="viewWorker">
+      <div class="sticky-top-wrap">
+        <div class="topbar">
+          <div class="brand">
+            <span class="brand-dot"></span>
+            <span>PJLP_CEMPUT</span>
+          </div>
+          <div class="nav-group">
+            <button type="button" class="nav-btn active">Form</button>
+            <button type="button" class="nav-btn" onclick="openLoginModal()">Admin</button>
+          </div>
         </div>
-        <select id="namaSelect" required>
-          <option value="">Memuat daftar nama...</option>
-        </select>
+
+        <div class="hero">
+          <h1>Update Data Pekerja</h1>
+          <p>Pilih nama pekerja, perbarui kategori yang diperlukan, lalu tekan OK.</p>
+        </div>
+
+        <div id="globalAlert" class="alert"></div>
+
+        <div class="card" style="margin-bottom:6px;">
+          <div class="card-header">
+            <div class="card-title"><span class="step-dot">01</span> Nama Lengkap</div>
+            <button type="button" id="resetBtn" class="btn-reset" onclick="openResetConfirmModal()" disabled>Reset</button>
+          </div>
+          <select id="namaSelect" class="is-placeholder">
+            <option value="">Masukkan nama Anda</option>
+          </select>
+        </div>
+
+        <div class="card-header" style="padding: 4px 6px 0; margin-bottom: 0;">
+          <div class="card-title"><span class="step-dot">02</span> Kategori Data</div>
+        </div>
       </div>
 
       <div class="card">
-        <div class="card-header">
-          <div class="card-title"><span class="step-dot">2</span> Data yang Diperbarui</div>
+        <div class="accordion-list" id="accordionList"></div>
+
+        <div class="recap-bar">
+          <span>Rekap perubahan siap kirim</span>
+          <span class="recap-counts" id="recapCounts">(0 Kategori) (0 Data)</span>
         </div>
 
-        <div class="rows-container" id="rowsContainer"></div>
+        <button type="button" class="btn-submit" id="submitBtn" onclick="openSubmitConfirmModal()" disabled>
+          Kirim Pembaruan
+        </button>
+      </div>
+    </section>
 
-        <div class="action-row">
-          <button type="button" class="btn-add-row" id="addRowBtn" onclick="addUpdateRow()">+ Tambah Baris</button>
-          <button type="submit" class="btn-submit" id="submitBtn">Kirim Pembaruan</button>
+    <!-- VIEW ADMIN -->
+    <section id="viewAdmin" class="hidden">
+      <div class="topbar" style="margin-bottom:10px;">
+        <div class="brand">
+          <span class="brand-dot" style="background:var(--py-yellow);"></span>
+          <span>LOG_UPDATE Monitor</span>
+        </div>
+        <div class="nav-group">
+          <button type="button" class="nav-btn" onclick="switchToWorker()">Form</button>
+          <button type="button" class="nav-btn danger" onclick="logoutAdmin()">Logout</button>
         </div>
       </div>
-    </form>
+
+      <div class="card">
+        <div class="admin-stats">
+          <div class="stat-card" id="statCardAll" onclick="openAdminListOverlay('ALL')">
+            <div class="stat-val total" id="statTotal">0</div>
+            <div class="stat-lbl">Total</div>
+          </div>
+          <div class="stat-card" id="statCardPending" onclick="openAdminListOverlay('Belum Dicek')">
+            <div class="stat-val pending" id="statPending">0</div>
+            <div class="stat-lbl">Belum Dicek</div>
+          </div>
+          <div class="stat-card" id="statCardApproved" onclick="openAdminListOverlay('Disetujui')">
+            <div class="stat-val approved" id="statApproved">0</div>
+            <div class="stat-lbl">Disetujui</div>
+          </div>
+          <div class="stat-card" id="statCardRejected" onclick="openAdminListOverlay('Ditolak')">
+            <div class="stat-val rejected" id="statRejected">0</div>
+            <div class="stat-lbl">Ditolak</div>
+          </div>
+        </div>
+
+        <div class="admin-toolbar">
+          <div class="card-title">Daftar Pengajuan</div>
+          <button type="button" id="refreshAdminBtn" class="nav-btn" onclick="refreshAdminLogs()">Refresh</button>
+        </div>
+
+        <div id="adminLogTree" class="log-tree"></div>
+      </div>
+    </section>
   </div>
 
-  <!-- Modal Ringkasan -->
-  <div id="summaryModal" class="modal-backdrop hidden">
+  <!-- MODAL LOGIN ADMIN -->
+  <div id="loginModal" class="modal-backdrop hidden">
     <div class="modal-box">
-      <div class="check-circle">✓</div>
-      <h3>Update Berhasil!</h3>
-      <p id="modalMeta" style="font-size:0.8rem;color:#8b9bb4;margin-top:3px;"></p>
-      <div class="summary-list" id="modalSummaryList"></div>
-      <button type="button" class="btn-submit" style="width:100%;" onclick="closeModal()">Selesai</button>
+      <h2>Login Admin</h2>
+      <p>Masukkan kredensial admin untuk mengakses LOG_UPDATE Monitor.</p>
+      <div id="loginError" class="alert error hidden"></div>
+      <form id="loginForm">
+        <div class="modal-field">
+          <label for="loginUser">User ID</label>
+          <input type="text" id="loginUser" placeholder="Masukkan User ID" autocomplete="username" />
+        </div>
+        <div class="modal-field">
+          <label for="loginPass">Password</label>
+          <input type="password" id="loginPass" placeholder="Masukkan Password" autocomplete="current-password" />
+        </div>
+        <div class="modal-actions">
+          <button type="submit" id="loginSubmitBtn" class="btn-submit" style="margin-top:0; min-height:36px;" disabled>Login</button>
+          <button type="button" class="btn-cancel" onclick="closeLoginModal()">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL OVERLAY DAFTAR STATUS ADMIN -->
+  <div id="adminListModal" class="modal-backdrop hidden">
+    <div class="modal-box modal-wide">
+      <div class="card-header" style="margin-bottom:4px;">
+        <h2 id="adminOverlayTitle" style="margin-bottom:0;">Daftar Status</h2>
+        <button type="button" class="btn-cancel" style="min-height:30px; padding:0 12px; font-size:0.74rem;" onclick="closeAdminListOverlay()">Tutup</button>
+      </div>
+      <div class="overlay-tabs">
+        <button type="button" class="nav-btn" id="tabOverlayAll" onclick="setAdminOverlayFilter('ALL')">Total</button>
+        <button type="button" class="nav-btn" id="tabOverlayPending" onclick="setAdminOverlayFilter('Belum Dicek')">Belum Dicek</button>
+        <button type="button" class="nav-btn" id="tabOverlayApproved" onclick="setAdminOverlayFilter('Disetujui')">Disetujui</button>
+        <button type="button" class="nav-btn" id="tabOverlayRejected" onclick="setAdminOverlayFilter('Ditolak')">Ditolak</button>
+      </div>
+      <div id="adminOverlayTree" class="log-tree overlay-scroll"></div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI RESET -->
+  <div id="resetConfirmModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h2>Konfirmasi Reset</h2>
+      <p>Semua pilihan dan isian yang belum dikirim akan dihapus. Lanjutkan?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-confirm-danger" onclick="confirmResetForm()">Ya</button>
+        <button type="button" class="btn-cancel" onclick="closeResetConfirmModal()">Tidak</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI KIRIM PEMBARUAN -->
+  <div id="submitConfirmModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h2>Konfirmasi Kirim</h2>
+      <p id="submitConfirmText">Kirim pembaruan data ini ke antrean admin?</p>
+      <div class="modal-actions">
+        <button type="button" id="confirmSubmitYesBtn" class="btn-submit" style="margin-top:0; min-height:36px;" onclick="executeWorkerSubmit()">Ya</button>
+        <button type="button" class="btn-cancel" onclick="closeSubmitConfirmModal()">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL INFO ERROR (!) -->
+  <div id="errorInfoModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h2 style="color:var(--py-red);">Format Tidak Valid</h2>
+      <p id="errorInfoText" style="color:var(--text-bright);"></p>
+      <button type="button" class="btn-cancel" style="width:100%;" onclick="closeErrorInfoModal()">Tutup</button>
     </div>
   </div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwKWCtPt5HxOhSScmY9g7wQrhpNt994Oz5wfOUYjlMfYCk_PVmxPYDzjeocli-WILsV/exec';
+    const STORAGE_KEY = 'pjlp_cemput_logs_v2';
 
-    const CATEGORIES = [
-      { key: 'EMAIL', type: 'email', hint: 'Contoh: nama@email.com', placeholder: 'nama@email.com' },
-      { key: 'NO TELP', type: 'numeric', minLen: 9, maxLen: 15, hint: 'Hanya angka (9-15 digit)', placeholder: '0812xxxxxxxx' },
-      { key: 'ID SIKAP', type: 'text', minLen: 3, hint: 'Sesuai ID SIKAP resmi', placeholder: 'Masukkan ID SIKAP' },
-      { key: 'PASSWORD SIKAP', type: 'password', minLen: 4, hint: 'Minimal 4 karakter', placeholder: 'Password baru' },
-      { key: 'NO KARTU KELUARGA', type: 'numeric', exactLen: 16, hint: 'Hanya angka, wajib 16 digit', placeholder: '16 digit nomor KK' },
-      { key: 'STATUS PERNIKAHAN', type: 'select', options: ['Belum Menikah', 'Menikah', 'Cerai Hidup', 'Cerai Mati'], hint: 'Pilih dari daftar' },
-      { key: 'JUMLAH ANAK', type: 'numeric', maxLen: 2, hint: 'Hanya angka (contoh: 0, 1, 2)', placeholder: '0' },
-      { key: 'NO RUMAH/ DESA/ DUKUH/ JALAN', type: 'text', minLen: 3, hint: 'Alamat jalan/no. rumah', placeholder: 'Jl. / No. Rumah / Desa' },
-      { key: 'RT', type: 'numeric', maxLen: 3, hint: 'Hanya angka (contoh: 003)', placeholder: '003' },
-      { key: 'RW', type: 'numeric', maxLen: 3, hint: 'Hanya angka (contoh: 005)', placeholder: '005' },
-      { key: 'KELURAHAN', type: 'text', minLen: 3, hint: 'Nama kelurahan sesuai KTP/domisili', placeholder: 'Nama kelurahan' },
-      { key: 'KECAMATAN', type: 'text', minLen: 3, hint: 'Nama kecamatan', placeholder: 'Nama kecamatan' },
-      { key: 'KOTA / KABUPATEN', type: 'text', minLen: 3, hint: 'Contoh: Jakarta Pusat', placeholder: 'Kota / Kabupaten' },
-      { key: 'PROVINSI', type: 'text', minLen: 3, hint: 'Contoh: DKI Jakarta', placeholder: 'Provinsi' },
-      { key: 'PENDIDIKAN TERAKHIR', type: 'select', options: ['SD', 'SMP', 'SMA / SMK', 'D1 / D2 / D3', 'D4 / S1', 'S2', 'S3'], hint: 'Pilih dari daftar' },
-      { key: 'JURUSAN (PENDIDIKAN)', type: 'text', minLen: 2, hint: 'Contoh: Teknik Sipil / IPA', placeholder: 'Jurusan pendidikan' },
-      { key: 'NPWP', type: 'numeric', minLen: 15, maxLen: 16, hint: 'Hanya angka (15-16 digit tanpa titik/strip)', placeholder: 'Hanya angka NPWP' },
-      { key: 'NPWP 16 DIGIT', type: 'numeric', exactLen: 16, hint: 'Hanya angka, wajib 16 digit', placeholder: '16 digit NPWP' },
-      { key: 'NO REKENING', type: 'numeric', minLen: 8, maxLen: 20, hint: 'Hanya angka tanpa spasi/strip', placeholder: 'Nomor rekening aktif' },
-      { key: 'CABANG REKENING', type: 'text', minLen: 3, hint: 'Contoh: Bank DKI Cempaka Putih', placeholder: 'Bank & cabang' },
-      { key: 'BPJS KESEHATAN', type: 'numeric', exactLen: 13, hint: 'Hanya angka, wajib 13 digit', placeholder: '13 digit nomor BPJS' },
-      { key: 'BPJS TK', type: 'numeric', minLen: 11, maxLen: 16, hint: 'Hanya angka KPJ / BPJS TK', placeholder: 'Nomor BPJS TK' }
+    const PEKERJA_AKTIF = [
+      'AGUS PRAWOTO', 'AHMAD SULAEMAN', 'ANDI LAU', 'ARGA SEFTIYAN WIJAYA',
+      'DIKA ARI SEPTIAWAN', 'DIKI ANDRIYANSYAH', 'ENDANG SURYADI', 'ERWI FAJAR BAHARI',
+      'FIRMAN PANCA SUSANTO', 'FRIYADI', 'GIRI ADI SAPUTRA', 'HENDRA SETIAWAN',
+      'HUPRON SOLIHUDIN', "HUSIN SYAFI'I", 'IMAM ZULFIKAR', 'ISHAK SOLEHUDIN',
+      'JAMALUDIN', 'JANUARIYANTO', 'JATNO', 'JIHAN RAMADAN', 'KALIMIN', 'KARNO',
+      'KARSO', 'KARSON', 'KARYANTO', 'KASIRUN', 'LUQMAN HAKIM', 'MAMAN RUDIANTO',
+      'MOHAMAD DEDI RIYADI', 'MOHAMAD KUSNADI', 'MUFIDIN', 'MUHAMAD HAERUDIN',
+      'MUHAMAD SYAMSUL SYAFEI', 'MUHAMMAD ILHAM DWI ATMAJA', 'MUJIB', 'MULYADI',
+      'NOERMAN SYAH', 'NUR RAHMAN SALEH', 'REKSA LASSARUS BERE', 'RINTO JOKO SANTOSO',
+      'RISWANDI', 'RUJITO', 'SAHYANI', 'SARIFUDIN', 'SLAMET', 'SOPIAN HAKIM',
+      'SULATIF', 'SURANTO', 'TAANTO', 'TARMIN', 'TASNO', 'TOGAR SITANGGANG',
+      'TOMMY HIDAYATULLOH', 'TORIKUN', 'WAHYONO', 'YULIANTO'
     ];
 
-    let rowCounter = 0;
+    const SCHEMA = {
+      'KONTAK': [
+        { key: 'EMAIL', label: 'EMAIL', type: 'email', placeholder: 'nama@email.com' },
+        { key: 'NO TELP', label: 'NO TELP', type: 'tel', placeholder: '081234567890' }
+      ],
+      'KEAMANAN': [
+        { key: 'PASSWORD SIKAP', label: 'PASSWORD SIKAP', type: 'password', placeholder: 'Password baru' }
+      ],
+      'STATUS KELUARGA': [
+        { key: 'STATUS PERNIKAHAN', label: 'STATUS PERNIKAHAN', type: 'select', options: ['Belum Menikah', 'Menikah', 'Cerai'], placeholder: '-- Pilih STATUS PERNIKAHAN --' },
+        { key: 'JUMLAH ANAK', label: 'JUMLAH ANAK', type: 'jumlah_anak', placeholder: '0' }
+      ],
+      'TEMPAT TINGGAL': [
+        { key: 'PROVINSI', label: 'PROVINSI', type: 'select', options: [], placeholder: '-- Pilih PROVINSI --' },
+        { key: 'KOTA/KABUPATEN', label: 'KOTA/KABUPATEN', type: 'select', options: [], placeholder: '-- Pilih KOTA/KABUPATEN --' },
+        { key: 'KECAMATAN', label: 'KECAMATAN', type: 'select', options: [], placeholder: '-- Pilih KECAMATAN --' },
+        { key: 'KELURAHAN', label: 'KELURAHAN', type: 'select', options: [], placeholder: '-- Pilih KELURAHAN --' },
+        { key: 'RW', label: 'RW', type: 'rtrw', placeholder: '01' },
+        { key: 'RT', label: 'RT', type: 'rtrw', placeholder: '01' },
+        { key: 'NO RUMAH/DESA/DUKUH/JALAN', label: 'NO RUMAH/DESA/DUKUH/JALAN', type: 'text', placeholder: 'Masukkan alamat' }
+      ],
+      'PENDIDIKAN': [
+        { key: 'PENDIDIKAN TERAKHIR', label: 'PENDIDIKAN TERAKHIR', type: 'select', options: ['SD Sederajat', 'SMP Sederajat', 'SMA Sederajat', 'D1', 'D2', 'D3', 'S1', 'S2', 'S3'], placeholder: '-- Pilih PENDIDIKAN TERAKHIR --' },
+        { key: 'JURUSAN (PENDIDIKAN)', label: 'JURUSAN (PENDIDIKAN)', type: 'text', placeholder: 'Jurusan pendidikan' }
+      ],
+      'PAJAK': [
+        { key: 'LAPOR PAJAK TERAKHIR', label: 'LAPOR PAJAK TERAKHIR', type: 'date', placeholder: '' }
+      ],
+      'UKURAN SERAGAM': [
+        { key: 'JAS HUJAN', label: 'JAS HUJAN', type: 'select', options: ['S', 'M', 'L', 'XL', 'XXL'], placeholder: 'Pilih Ukuran' },
+        { key: 'KEMEJA', label: 'KEMEJA', type: 'select', options: ['S', 'M', 'L', 'XL', 'XXL'], placeholder: 'Pilih Ukuran' },
+        { key: 'KAOS', label: 'KAOS', type: 'select', options: ['S', 'M', 'L', 'XL', 'XXL'], placeholder: 'Pilih Ukuran' },
+        { key: 'CELANA', label: 'CELANA', type: 'select', options: ['S', 'M', 'L', 'XL', 'XXL'], placeholder: 'Pilih Ukuran' },
+        { key: 'SEPATU', label: 'SEPATU', type: 'select', options: ['38', '39', '40', '41', '42', '43'], placeholder: 'Pilih Ukuran' }
+      ]
+    };
 
-    function getCatDef(key) {
-      return CATEGORIES.find(c => c.key === key) || null;
-    }
+    const WILAYAH_API = 'https://www.emsifa.com/api-wilayah-indonesia/api';
+    let wilayahCache = { provinces: [], regencies: {}, districts: {}, villages: {} };
 
-    function showAlert(msg, type = 'info') {
-      const el = document.getElementById('globalAlert');
-      el.textContent = msg;
-      el.className = msg ? 'alert ' + type : 'alert';
-    }
+    let openCategory = null;
+    const savedValues = {};
+    const draftValues = {};
+    const fieldErrors = {};
 
-    function getValidationError(def, value) {
-      if (!def) return null;
-      const v = value.trim();
-      if (!v) return 'Kolom ini wajib diisi.';
-
-      if (def.type === 'email') {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-        if (!emailRegex.test(v)) return 'Format email belum valid (contoh: nama@email.com).';
-      }
-
-      if (def.type === 'numeric') {
-        if (!/^\d+$/.test(v)) return 'Hanya boleh berisi angka.';
-        if (def.exactLen && v.length !== def.exactLen) {
-          return `Wajib ${def.exactLen} digit (saat ini ${v.length} digit).`;
-        }
-        if (def.minLen && v.length < def.minLen) {
-          return `Minimal ${def.minLen} digit (saat ini ${v.length} digit).`;
-        }
-        if (def.maxLen && v.length > def.maxLen) {
-          return `Maksimal ${def.maxLen} digit.`;
-        }
-      }
-
-      if ((def.type === 'text' || def.type === 'password') && def.minLen && v.length < def.minLen) {
-        return `Minimal ${def.minLen} karakter.`;
-      }
-
-      return null;
-    }
-
-    function validateFieldVisual(inputEl, hintEl, def) {
-      const val = inputEl.value.trim();
-
-      if (!val) {
-        inputEl.classList.remove('is-valid', 'is-invalid');
-        hintEl.textContent = def.hint || '';
-        hintEl.className = 'format-hint';
-        return false;
-      }
-
-      const err = getValidationError(def, val);
-      if (err) {
-        inputEl.classList.remove('is-valid');
-        inputEl.classList.add('is-invalid');
-        hintEl.textContent = err;
-        hintEl.className = 'format-hint error-text';
-        return false;
-      } else {
-        inputEl.classList.remove('is-invalid');
-        inputEl.classList.add('is-valid');
-        hintEl.textContent = 'Format sesuai ✓';
-        hintEl.className = 'format-hint valid-text';
-        return true;
-      }
-    }
-
-    function initDefaultRows() {
-      document.getElementById('rowsContainer').innerHTML = '';
-      rowCounter = 0;
-      addUpdateRow();
-      addUpdateRow();
-      addUpdateRow();
-    }
-
-    function resetForm() {
-      const namaSelect = document.getElementById('namaSelect');
-      namaSelect.value = '';
-      namaSelect.classList.remove('is-invalid', 'is-valid');
-      showAlert('', '');
-      initDefaultRows();
-      loadNames(false);
-    }
-
-    function refreshCategoryOptions() {
-      const selects = Array.from(document.querySelectorAll('.cat-select'));
-      const chosen = selects.map(s => s.value).filter(Boolean);
-
-      selects.forEach(sel => {
-        const myVal = sel.value;
-        sel.innerHTML = '<option value="">-- Pilih Kategori --</option>';
-        CATEGORIES.forEach(cat => {
-          const takenByOther = chosen.includes(cat.key) && cat.key !== myVal;
-          if (!takenByOther) {
-            const opt = document.createElement('option');
-            opt.value = cat.key;
-            opt.textContent = cat.key;
-            if (cat.key === myVal) opt.selected = true;
-            sel.appendChild(opt);
-          }
-        });
-      });
-
-      document.getElementById('addRowBtn').classList.toggle('hidden', selects.length >= CATEGORIES.length);
-    }
-
-    function addUpdateRow() {
-      const container = document.getElementById('rowsContainer');
-      if (container.children.length >= CATEGORIES.length) return;
-
-      rowCounter++;
-      const row = document.createElement('div');
-      row.className = 'update-row';
-      row.id = 'row-' + rowCounter;
-
-      const catSelect = document.createElement('select');
-      catSelect.className = 'cat-select';
-      catSelect.addEventListener('change', () => {
-        renderValueControl(row, catSelect.value);
-        refreshCategoryOptions();
-      });
-
-      const inputWrap = document.createElement('div');
-      inputWrap.className = 'row-input-wrap';
-      inputWrap.innerHTML = '<input type="text" class="val-input" placeholder="Pilih kategori dulu..." disabled />';
-
-      const rmBtn = document.createElement('button');
-      rmBtn.type = 'button';
-      rmBtn.className = 'btn-remove-row';
-      rmBtn.title = 'Hapus baris';
-      rmBtn.textContent = '×';
-      rmBtn.onclick = () => {
-        if (container.children.length <= 1) {
-          catSelect.value = '';
-          renderValueControl(row, '');
-          refreshCategoryOptions();
-          return;
-        }
-        row.remove();
-        refreshCategoryOptions();
-      };
-
-      row.appendChild(catSelect);
-      row.appendChild(inputWrap);
-      row.appendChild(rmBtn);
-      container.appendChild(row);
-
-      refreshCategoryOptions();
-    }
-
-    function renderValueControl(row, key) {
-      const wrap = row.querySelector('.row-input-wrap');
-      wrap.innerHTML = '';
-
-      if (!key) {
-        wrap.innerHTML = '<input type="text" class="val-input" placeholder="Pilih kategori dulu..." disabled />';
-        return;
-      }
-
-      const def = getCatDef(key);
-      let inputEl;
-
-      const hintEl = document.createElement('div');
-      hintEl.className = 'format-hint';
-      hintEl.textContent = def.hint || '';
-
-      if (def.type === 'select') {
-        inputEl = document.createElement('select');
-        inputEl.className = 'val-input';
-        inputEl.innerHTML = '<option value="">-- Pilih Jawaban --</option>' +
-          def.options.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
-        inputEl.addEventListener('change', () => validateFieldVisual(inputEl, hintEl, def));
-        wrap.appendChild(inputEl);
-      } else if (def.type === 'password') {
-        const box = document.createElement('div');
-        box.className = 'pw-box';
-        inputEl = document.createElement('input');
-        inputEl.type = 'password';
-        inputEl.className = 'val-input';
-        inputEl.placeholder = def.placeholder || '';
-        inputEl.addEventListener('input', () => validateFieldVisual(inputEl, hintEl, def));
-        inputEl.addEventListener('blur', () => validateFieldVisual(inputEl, hintEl, def));
-
-        const toggle = document.createElement('button');
-        toggle.type = 'button';
-        toggle.className = 'pw-toggle';
-        toggle.textContent = 'Lihat';
-        toggle.onclick = () => {
-          const isPw = inputEl.type === 'password';
-          inputEl.type = isPw ? 'text' : 'password';
-          toggle.textContent = isPw ? 'Tutup' : 'Lihat';
-        };
-        box.appendChild(inputEl);
-        box.appendChild(toggle);
-        wrap.appendChild(box);
-      } else if (def.type === 'numeric') {
-        inputEl = document.createElement('input');
-        inputEl.type = 'text';
-        inputEl.setAttribute('inputmode', 'numeric');
-        inputEl.className = 'val-input';
-        inputEl.placeholder = def.placeholder || 'Hanya angka';
-        if (def.exactLen) inputEl.maxLength = def.exactLen;
-        else if (def.maxLen) inputEl.maxLength = def.maxLen;
-
-        inputEl.addEventListener('input', () => {
-          inputEl.value = inputEl.value.replace(/\D/g, '');
-          validateFieldVisual(inputEl, hintEl, def);
-        });
-        inputEl.addEventListener('blur', () => validateFieldVisual(inputEl, hintEl, def));
-        wrap.appendChild(inputEl);
-      } else {
-        inputEl = document.createElement('input');
-        inputEl.type = def.type === 'email' ? 'email' : 'text';
-        inputEl.className = 'val-input';
-        inputEl.placeholder = def.placeholder || 'Masukkan data baru';
-
-        inputEl.addEventListener('input', () => validateFieldVisual(inputEl, hintEl, def));
-        inputEl.addEventListener('blur', () => validateFieldVisual(inputEl, hintEl, def));
-        wrap.appendChild(inputEl);
-      }
-
-      wrap.appendChild(hintEl);
-    }
-
-    async function loadNames(showMsg = false) {
-      const select = document.getElementById('namaSelect');
-      try {
-        if (showMsg) showAlert('Memuat daftar nama dari spreadsheet...', 'info');
-        const res = await fetch(API_URL + '?action=getNames&t=' + Date.now());
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const json = await res.json();
-
-        if (json.status !== 'ok') {
-          select.innerHTML = '<option value="">Gagal memuat nama</option>';
-          showAlert('Error dari Apps Script: ' + (json.message || 'Periksa konfigurasi Code.gs'), 'error');
-          return;
-        }
-
-        const currentVal = select.value;
-        const names = json.names || [];
-        if (names.length === 0) {
-          select.innerHTML = '<option value="">(Daftar nama kosong)</option>';
-          showAlert('Koneksi berhasil, tetapi daftar nama kosong. Pastikan nama tab & kolom di Code.gs sudah benar.', 'error');
-        } else {
-          select.innerHTML = '<option value="">-- Pilih Nama Lengkap --</option>';
-          names.forEach(name => {
-            const opt = document.createElement('option');
-            opt.value = name;
-            opt.textContent = name;
-            select.appendChild(opt);
-          });
-          if (currentVal) select.value = currentVal;
-          select.classList.remove('is-invalid');
-          showAlert('', '');
-        }
-      } catch (err) {
-        select.innerHTML = '<option value="">Gagal terhubung ke server</option>';
-        showAlert('Tidak bisa memuat data (' + err.message + '). Pastikan Web App sudah di-deploy dengan akses "Anyone".', 'error');
-      }
-    }
-
-    document.getElementById('namaSelect').addEventListener('change', (e) => {
-      e.target.classList.toggle('is-invalid', !e.target.value);
-    });
-
+    // State Admin
+    let isAdminLoggedIn = false;
+    const expandedNames = new Set();
+    const expandedCats = new Set();
+    const pendingRowStatuses = {};
+    const pendingBulkStatuses = {};
+    let adminStatusFilter = 'ALL';
     function escapeHtml(str) {
-      return String(str || '')
+      return String(str ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    document.getElementById('updateForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      showAlert('', '');
-
-      const namaSelect = document.getElementById('namaSelect');
-      const nama = namaSelect.value.trim();
-      if (!nama) {
-        namaSelect.classList.add('is-invalid');
-        showAlert('Silakan pilih Nama Lengkap terlebih dahulu.', 'error');
-        namaSelect.focus();
-        return;
+    function getCategoryForItem(itemKey) {
+      for (const [cat, fields] of Object.entries(SCHEMA)) {
+        if (fields.some(f => f.key === itemKey)) return cat;
       }
+      return 'LAINNYA';
+    }
 
-      const rows = Array.from(document.querySelectorAll('#rowsContainer .update-row'));
-      const updates = [];
-      let hasError = false;
-      let firstInvalidEl = null;
+    function formatShortTimestamp(dateObj = new Date()) {
+      const d = dateObj.getDate();
+      const m = dateObj.getMonth() + 1;
+      const yy = String(dateObj.getFullYear()).slice(-2);
+      const hh = String(dateObj.getHours()).padStart(2, '0');
+      const mm = String(dateObj.getMinutes()).padStart(2, '0');
+      return `${d}/${m}/${yy}, ${hh}:${mm}`;
+    }
 
-      for (const row of rows) {
-        const kategori = row.querySelector('.cat-select').value;
-        const valEl = row.querySelector('.val-input');
-        const hintEl = row.querySelector('.format-hint');
-        const nilai = valEl ? valEl.value.trim() : '';
-
-        if (!kategori && !nilai) continue;
-
-        if (!kategori) {
-          showAlert('Ada baris yang sudah diisi jawaban tetapi kategorinya belum dipilih.', 'error');
-          row.querySelector('.cat-select').focus();
-          return;
-        }
-
-        const def = getCatDef(kategori);
-        const err = getValidationError(def, nilai);
-        if (err) {
-          hasError = true;
-          valEl.classList.remove('is-valid');
-          valEl.classList.add('is-invalid');
-          if (hintEl) {
-            hintEl.textContent = err;
-            hintEl.className = 'format-hint error-text';
-          }
-          if (!firstInvalidEl) firstInvalidEl = valEl;
-          continue;
-        }
-
-        updates.push({ kategori, nilai });
-      }
-
-      if (hasError) {
-        showAlert('Masih ada isian yang belum valid (ditandai merah). Silakan perbaiki dulu sebelum mengirim.', 'error');
-        if (firstInvalidEl) firstInvalidEl.focus();
-        return;
-      }
-
-      if (updates.length === 0) {
-        showAlert('Silakan pilih minimal 1 kategori dan isi data barunya.', 'error');
-        return;
-      }
-
-      const btn = document.getElementById('submitBtn');
-      btn.disabled = true;
-      btn.textContent = 'Menyimpan...';
-
+    function getLogs() {
       try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ nama, updates })
-        });
-        const json = await res.json();
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      const seed = [{
+        id: 'seed-1',
+        timestamp: '29/12/26, 17:29',
+        nama: 'ADAM PERMANA',
+        kategoriData: 'STATUS PERNIKAHAN',
+        dataBaru: 'Belum Menikah',
+        status: 'Belum Dicek'
+      }];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+      return seed;
+    }
 
-        if (json.status !== 'ok') {
-          showAlert('Gagal menyimpan: ' + (json.message || 'Kesalahan server'), 'error');
-          return;
+    function saveLogs(logs) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+    }
+
+    function showGlobalAlert(msg, type = 'info') {
+      const el = document.getElementById('globalAlert');
+      el.className = `alert ${type}`;
+      el.textContent = msg;
+      setTimeout(() => { el.className = 'alert'; }, 4000);
+    }
+
+    function validateFieldValue(field, val) {
+      if (!val || String(val).trim() === '') return null;
+      const v = String(val).trim();
+      if (field.type === 'email') {
+        const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+        return ok ? null : 'Format email tidak valid (contoh: nama@email.com).';
+      }
+      if (field.type === 'tel') {
+        const ok = /^(08|628)\d{8,12}$/.test(v);
+        return ok ? null : 'Harus angka murni diawali 08 atau 628 (10-14 digit).';
+      }
+      if (field.type === 'rtrw') {
+        const ok = /^\d{1,2}$/.test(v);
+        return ok ? null : 'Hanya angka 1-2 digit (contoh: 1 atau 01).';
+      }
+      if (field.type === 'jumlah_anak') {
+        const ok = /^\d{1,2}$/.test(v);
+        return ok ? null : 'Hanya angka 0 - 99.';
+      }
+      return null;
+    }
+
+    function renderNamaSelect() {
+      const sel = document.getElementById('namaSelect');
+      sel.innerHTML = `<option value="">Masukkan nama Anda</option>` +
+        PEKERJA_AKTIF.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+      sel.addEventListener('change', () => {
+        sel.classList.toggle('is-placeholder', !sel.value);
+        updateControlsState();
+      });
+    }
+
+    function renderAccordion() {
+      const container = document.getElementById('accordionList');
+      container.innerHTML = Object.entries(SCHEMA).map(([cat, fields]) => {
+        const isOpen = openCategory === cat;
+        const isLocked = openCategory !== null && openCategory !== cat;
+        const savedCount = fields.filter(f => savedValues[f.key]).length;
+        const draftCount = fields.filter(f => draftValues[f.key]).length;
+        const hasErr = fields.some(f => fieldErrors[f.key]);
+        const isSaved = savedCount > 0 && !isOpen;
+
+        let btnHtml = '';
+        if (isOpen) {
+          btnHtml = `<button type="button" class="btn-acc btn-acc-ok" onclick="event.stopPropagation(); confirmCategory('${escapeHtml(cat)}')" ${hasErr ? 'disabled' : ''}>OK</button>`;
+        } else if (isSaved) {
+          btnHtml = `<button type="button" class="btn-acc btn-acc-edit" onclick="event.stopPropagation(); openCategoryPanel('${escapeHtml(cat)}')" ${isLocked ? 'disabled' : ''}>EDIT</button>`;
+        } else {
+          btnHtml = `<button type="button" class="btn-acc btn-acc-open" onclick="event.stopPropagation(); openCategoryPanel('${escapeHtml(cat)}')" ${isLocked ? 'disabled' : ''}>Update Data</button>`;
         }
 
-        openSummaryModal(nama, json.timestamp, updates);
-        namaSelect.value = '';
-        namaSelect.classList.remove('is-invalid', 'is-valid');
-        initDefaultRows();
-      } catch (err) {
-        showAlert('Gagal mengirim data ke server. Silakan coba lagi.', 'error');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Kirim Pembaruan';
-      }
-    });
+        const countLabel = isOpen
+          ? `${draftCount}/${fields.length} diisi`
+          : (savedCount > 0 ? `${savedCount}/${fields.length} diisi` : `${fields.length} isian`);
 
-    function openSummaryModal(nama, timestamp, updates) {
-      document.getElementById('modalMeta').textContent = nama + ' • ' + (timestamp || '');
-      document.getElementById('modalSummaryList').innerHTML = updates.map(u => {
-        const valDisplay = u.kategori === 'PASSWORD SIKAP' ? '••••••••' : u.nilai;
-        return `<div class="summary-row">
-          <span class="cat">${escapeHtml(u.kategori)}</span>
-          <span class="val">${escapeHtml(valDisplay)}</span>
-        </div>`;
+        const fieldsHtml = fields.map(f => {
+          const val = isOpen ? (draftValues[f.key] ?? '') : (savedValues[f.key] ?? '');
+          const err = fieldErrors[f.key] || null;
+          const validCls = err ? 'is-invalid' : (val ? 'is-valid' : '');
+          const placeholderCls = (f.type === 'select' && !val) ? 'is-placeholder' : '';
+
+          let controlHtml = '';
+          if (f.type === 'select') {
+            let optsHtml = `<option value="">${escapeHtml(f.placeholder || '-- Pilih --')}</option>`;
+            if (f.options && f.options.length > 0) {
+              optsHtml += f.options.map(o => `<option value="${escapeHtml(o)}" ${val === o ? 'selected' : ''}>${escapeHtml(o)}</option>`).join('');
+            } else if (val) {
+              optsHtml += `<option value="${escapeHtml(val)}" selected>${escapeHtml(val)}</option>`;
+            }
+            controlHtml = `<select class="${validCls} ${placeholderCls}" data-field="${escapeHtml(f.key)}" onchange="onFieldInput('${escapeHtml(cat)}', '${escapeHtml(f.key)}', this)">${optsHtml}</select>`;
+          } else if (f.type === 'password') {
+            controlHtml = `
+              <input type="password" class="pw-input ${validCls}" data-field="${escapeHtml(f.key)}" value="${escapeHtml(val)}" placeholder="${escapeHtml(f.placeholder)}" oninput="onFieldInput('${escapeHtml(cat)}', '${escapeHtml(f.key)}', this)" />
+              <button type="button" class="pw-toggle ${err ? 'shifted' : ''}" onclick="togglePw(this)">SHOW</button>`;
+          } else {
+            const inputType = f.type === 'date' ? 'date' : (f.type === 'email' ? 'email' : (f.type === 'tel' ? 'tel' : 'text'));
+            const inputMode = (f.type === 'tel' || f.type === 'rtrw' || f.type === 'jumlah_anak') ? 'numeric' : 'text';
+            const maxLen = (f.type === 'rtrw' || f.type === 'jumlah_anak') ? 'maxlength="2"' : '';
+            controlHtml = `<input type="${inputType}" inputmode="${inputMode}" ${maxLen} class="${validCls}" data-field="${escapeHtml(f.key)}" value="${escapeHtml(val)}" placeholder="${escapeHtml(f.placeholder)}" oninput="onFieldInput('${escapeHtml(cat)}', '${escapeHtml(f.key)}', this)" />`;
+          }
+
+          const errBtn = err
+            ? `<button type="button" class="btn-err-info" title="Lihat detail error" onclick="openErrorInfoModal('${escapeHtml(err)}')">!</button>`
+            : '';
+
+          return `
+            <div class="field-row ${val ? 'is-active' : ''}">
+              <div class="field-label" title="${escapeHtml(f.label)}">${escapeHtml(f.label)}</div>
+              <div class="field-control">
+                ${controlHtml}
+                ${errBtn}
+              </div>
+            </div>`;
+        }).join('');
+
+        return `
+          <div class="acc-item ${isOpen ? 'is-open' : ''} ${isSaved ? 'is-saved' : ''} ${isLocked ? 'is-locked' : ''}" data-cat="${escapeHtml(cat)}">
+            <div class="acc-header" onclick="${isOpen ? `confirmCategory('${escapeHtml(cat)}')` : `openCategoryPanel('${escapeHtml(cat)}')`}">
+              <div class="acc-header-left">${escapeHtml(cat)}</div>
+              <div class="acc-header-right">
+                <span class="acc-count">${countLabel}</span>
+                ${btnHtml}
+              </div>
+            </div>
+            <div class="acc-body">${fieldsHtml}</div>
+          </div>`;
       }).join('');
-      document.getElementById('summaryModal').classList.remove('hidden');
+
+      if (openCategory === 'TEMPAT TINGGAL') {
+        populateWilayahSelects();
+      }
+      updateControlsState();
     }
 
-    function closeModal() {
-      document.getElementById('summaryModal').classList.add('hidden');
+    function openCategoryPanel(cat) {
+      if (openCategory !== null && openCategory !== cat) return;
+      openCategory = cat;
+      SCHEMA[cat].forEach(f => {
+        draftValues[f.key] = savedValues[f.key] ?? '';
+        fieldErrors[f.key] = validateFieldValue(f, draftValues[f.key]);
+      });
+      renderAccordion();
     }
 
-    initDefaultRows();
-    loadNames(false);
+    function confirmCategory(cat) {
+      const hasErr = SCHEMA[cat].some(f => fieldErrors[f.key]);
+      if (hasErr) {
+        showGlobalAlert('Perbaiki kolom yang bertanda merah (!) sebelum menekan OK.', 'error');
+        return;
+      }
+      SCHEMA[cat].forEach(f => {
+        let v = (draftValues[f.key] ?? '').trim();
+        if (f.type === 'rtrw' && /^\d$/.test(v)) {
+          v = v.padStart(2, '0');
+        }
+        if (v) savedValues[f.key] = v;
+        else delete savedValues[f.key];
+        delete fieldErrors[f.key];
+      });
+      openCategory = null;
+      renderAccordion();
+    }
+
+    function onFieldInput(cat, key, el) {
+      const field = SCHEMA[cat].find(f => f.key === key);
+      let val = el.value;
+      if (field.type === 'tel' || field.type === 'rtrw' || field.type === 'jumlah_anak') {
+        val = val.replace(/\D/g, '');
+        if (field.type === 'rtrw' || field.type === 'jumlah_anak') val = val.slice(0, 2);
+        el.value = val;
+      }
+      draftValues[key] = val;
+      if (el.tagName === 'SELECT') el.classList.toggle('is-placeholder', !val);
+
+      const err = validateFieldValue(field, val);
+      fieldErrors[key] = err;
+
+      el.classList.toggle('is-invalid', Boolean(err));
+      el.classList.toggle('is-valid', !err && val.trim() !== '');
+
+      const control = el.parentElement;
+      const existingBtn = control.querySelector('.btn-err-info');
+      if (err) {
+        if (!existingBtn) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-err-info';
+          btn.textContent = '!';
+          btn.title = 'Lihat detail error';
+          btn.onclick = () => openErrorInfoModal(err);
+          control.appendChild(btn);
+        } else {
+          existingBtn.onclick = () => openErrorInfoModal(err);
+        }
+      } else if (existingBtn) {
+        existingBtn.remove();
+      }
+
+      const pwBtn = control.querySelector('.pw-toggle');
+      if (pwBtn) pwBtn.classList.toggle('shifted', Boolean(err));
+
+      const accItem = el.closest('.acc-item');
+      const okBtn = accItem.querySelector('.btn-acc-ok');
+      const anyErr = SCHEMA[cat].some(f => fieldErrors[f.key]);
+      if (okBtn) okBtn.disabled = anyErr;
+
+      const draftCount = SCHEMA[cat].filter(f => draftValues[f.key] && draftValues[f.key].trim() !== '').length;
+      accItem.querySelector('.acc-count').textContent = `${draftCount}/${SCHEMA[cat].length} diisi`;
+
+      if (key === 'PROVINSI') handleProvinceChange(val);
+      if (key === 'KOTA/KABUPATEN') handleRegencyChange(val);
+      if (key === 'KECAMATAN') handleDistrictChange(val);
+    }
+
+    function togglePw(btn) {
+      const input = btn.parentElement.querySelector('input');
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.textContent = show ? 'HIDE' : 'SHOW';
+    }
+
+    function updateControlsState() {
+      const nama = document.getElementById('namaSelect').value;
+      const keys = Object.keys(savedValues);
+      const catsUsed = new Set(keys.map(k => getCategoryForItem(k)));
+      document.getElementById('recapCounts').textContent = `(${catsUsed.size} Kategori) (${keys.length} Data)`;
+
+      const hasChanges = Boolean(nama) || keys.length > 0;
+      document.getElementById('resetBtn').disabled = !hasChanges || openCategory !== null;
+      document.getElementById('submitBtn').disabled = !nama || keys.length === 0 || openCategory !== null;
+    }
+
+    /* Wilayah Indonesia Cascading Dropdown */
+    async function populateWilayahSelects() {
+      const provEl = document.querySelector('select[data-field="PROVINSI"]');
+      if (!provEl) return;
+      if (wilayahCache.provinces.length === 0) {
+        try {
+          const res = await fetch(`${WILAYAH_API}/provinces.json`);
+          const data = await res.json();
+          wilayahCache.provinces = data.sort((a, b) => a.name.localeCompare(b.name));
+        } catch (e) {}
+      }
+      const curProv = draftValues['PROVINSI'] || '';
+      provEl.innerHTML = `<option value="">-- Pilih PROVINSI --</option>` +
+        wilayahCache.provinces.map(p => `<option value="${escapeHtml(p.name)}" data-id="${p.id}" ${curProv === p.name ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
+      provEl.classList.toggle('is-placeholder', !curProv);
+    }
+
+    async function handleProvinceChange(provName) {
+      draftValues['KOTA/KABUPATEN'] = '';
+      draftValues['KECAMATAN'] = '';
+      draftValues['KELURAHAN'] = '';
+      const regEl = document.querySelector('select[data-field="KOTA/KABUPATEN"]');
+      const disEl = document.querySelector('select[data-field="KECAMATAN"]');
+      const vilEl = document.querySelector('select[data-field="KELURAHAN"]');
+      if (disEl) { disEl.innerHTML = `<option value="">-- Pilih KECAMATAN --</option>`; disEl.classList.add('is-placeholder'); }
+      if (vilEl) { vilEl.innerHTML = `<option value="">-- Pilih KELURAHAN --</option>`; vilEl.classList.add('is-placeholder'); }
+      if (!regEl) return;
+      const prov = wilayahCache.provinces.find(p => p.name === provName);
+      if (!prov) {
+        regEl.innerHTML = `<option value="">-- Pilih KOTA/KABUPATEN --</option>`;
+        regEl.classList.add('is-placeholder');
+        return;
+      }
+      if (!wilayahCache.regencies[prov.id]) {
+        try {
+          const res = await fetch(`${WILAYAH_API}/regencies/${prov.id}.json`);
+          const data = await res.json();
+          wilayahCache.regencies[prov.id] = data.map(r => ({
+            ...r,
+            name: r.name.replace(/^KABUPATEN\s+/i, '')
+          })).sort((a, b) => a.name.localeCompare(b.name));
+        } catch (e) {
+          wilayahCache.regencies[prov.id] = [];
+        }
+      }
+      regEl.innerHTML = `<option value="">-- Pilih KOTA/KABUPATEN --</option>` +
+        wilayahCache.regencies[prov.id].map(r => `<option value="${escapeHtml(r.name)}">${escapeHtml(r.name)}</option>`).join('');
+      regEl.classList.add('is-placeholder');
+    }
+
+    async function handleRegencyChange(regName) {
+      draftValues['KECAMATAN'] = '';
+      draftValues['KELURAHAN'] = '';
+      const disEl = document.querySelector('select[data-field="KECAMATAN"]');
+      const vilEl = document.querySelector('select[data-field="KELURAHAN"]');
+      if (vilEl) { vilEl.innerHTML = `<option value="">-- Pilih KELURAHAN --</option>`; vilEl.classList.add('is-placeholder'); }
+      if (!disEl) return;
+      const prov = wilayahCache.provinces.find(p => p.name === draftValues['PROVINSI']);
+      const reg = prov && (wilayahCache.regencies[prov.id] || []).find(r => r.name === regName);
+      if (!reg) {
+        disEl.innerHTML = `<option value="">-- Pilih KECAMATAN --</option>`;
+        disEl.classList.add('is-placeholder');
+        return;
+      }
+      if (!wilayahCache.districts[reg.id]) {
+        try {
+          const res = await fetch(`${WILAYAH_API}/districts/${reg.id}.json`);
+          const data = await res.json();
+          wilayahCache.districts[reg.id] = data.sort((a, b) => a.name.localeCompare(b.name));
+        } catch (e) {
+          wilayahCache.districts[reg.id] = [];
+        }
+      }
+      disEl.innerHTML = `<option value="">-- Pilih KECAMATAN --</option>` +
+        wilayahCache.districts[reg.id].map(d => `<option value="${escapeHtml(d.name)}">${escapeHtml(d.name)}</option>`).join('');
+      disEl.classList.add('is-placeholder');
+    }
+
+    async function handleDistrictChange(disName) {
+      draftValues['KELURAHAN'] = '';
+      const vilEl = document.querySelector('select[data-field="KELURAHAN"]');
+      if (!vilEl) return;
+      const prov = wilayahCache.provinces.find(p => p.name === draftValues['PROVINSI']);
+      const reg = prov && (wilayahCache.regencies[prov.id] || []).find(r => r.name === draftValues['KOTA/KABUPATEN']);
+      const dis = reg && (wilayahCache.districts[reg.id] || []).find(d => d.name === disName);
+      if (!dis) {
+        vilEl.innerHTML = `<option value="">-- Pilih KELURAHAN --</option>`;
+        vilEl.classList.add('is-placeholder');
+        return;
+      }
+      if (!wilayahCache.villages[dis.id]) {
+        try {
+          const res = await fetch(`${WILAYAH_API}/villages/${dis.id}.json`);
+          const data = await res.json();
+          wilayahCache.villages[dis.id] = data.sort((a, b) => a.name.localeCompare(b.name));
+        } catch (e) {
+          wilayahCache.villages[dis.id] = [];
+        }
+      }
+      vilEl.innerHTML = `<option value="">-- Pilih KELURAHAN --</option>` +
+        wilayahCache.villages[dis.id].map(v => `<option value="${escapeHtml(v.name)}">${escapeHtml(v.name)}</option>`).join('');
+      vilEl.classList.add('is-placeholder');
+    }
+
+    /* Modals */
+    function openErrorInfoModal(msg) {
+      document.getElementById('errorInfoText').textContent = msg;
+      document.getElementById('errorInfoModal').classList.remove('hidden');
+    }
+    function closeErrorInfoModal() {
+      document.getElementById('errorInfoModal').classList.add('hidden');
+    }
+
+    function openResetConfirmModal() {
+      document.getElementById('resetConfirmModal').classList.remove('hidden');
+    }
+    function closeResetConfirmModal() {
+      document.getElementById('resetConfirmModal').classList.add('hidden');
+    }
+    function confirmResetForm() {
+      closeResetConfirmModal();
+      openCategory = null;
+      Object.keys(savedValues).forEach(k => delete savedValues[k]);
+      Object.keys(draftValues).forEach(k => delete draftValues[k]);
+      Object.keys(fieldErrors).forEach(k => delete fieldErrors[k]);
+      const sel = document.getElementById('namaSelect');
+      sel.value = '';
+      sel.classList.add('is-placeholder');
+      renderAccordion();
+      showGlobalAlert('Formulir berhasil direset.', 'info');
+    }
+
+    function openSubmitConfirmModal() {
+      const nama = document.getElementById('namaSelect').value;
+      const count = Object.keys(savedValues).length;
+      document.getElementById('submitConfirmText').textContent =
+        `Kirim ${count} pembaruan data untuk ${nama}?`;
+      document.getElementById('submitConfirmModal').classList.remove('hidden');
+    }
+    function closeSubmitConfirmModal() {
+      document.getElementById('submitConfirmModal').classList.add('hidden');
+    }
+
+    function executeWorkerSubmit() {
+      const btn = document.getElementById('confirmSubmitYesBtn');
+      const mainBtn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span> Mengirim...`;
+      mainBtn.disabled = true;
+
+      setTimeout(() => {
+        const nama = document.getElementById('namaSelect').value;
+        const ts = formatShortTimestamp(new Date());
+        const logs = getLogs();
+        Object.entries(savedValues).forEach(([k, v], idx) => {
+          logs.unshift({
+            id: `log-${Date.now()}-${idx}`,
+            timestamp: ts,
+            nama,
+            kategoriData: k,
+            dataBaru: v,
+            status: 'Belum Dicek'
+          });
+        });
+        saveLogs(logs);
+
+        btn.disabled = false;
+        btn.textContent = 'Ya';
+        closeSubmitConfirmModal();
+        confirmResetForm();
+        showGlobalAlert('Pembaruan berhasil dikirim ke LOG_UPDATE!', 'info');
+      }, 450);
+    }
+
+    /* Admin Auth & Log Monitor */
+    function openLoginModal() {
+      if (isAdminLoggedIn) {
+        document.getElementById('viewWorker').classList.add('hidden');
+        document.getElementById('viewAdmin').classList.remove('hidden');
+        renderAdminLogs();
+        return;
+      }
+      document.getElementById('loginError').classList.add('hidden');
+      document.getElementById('loginModal').classList.remove('hidden');
+      document.getElementById('loginUser').focus();
+    }
+    function closeLoginModal() {
+      document.getElementById('loginModal').classList.add('hidden');
+    }
+    function switchToWorker() {
+      document.getElementById('viewAdmin').classList.add('hidden');
+      document.getElementById('viewWorker').classList.remove('hidden');
+    }
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      closeAdminListOverlay();
+      switchToWorker();
+    }
+    function openAdminListOverlay(status) {
+      adminStatusFilter = status;
+      document.getElementById('adminListModal').classList.remove('hidden');
+      renderAdminOverlay();
+    }
+
+    function closeAdminListOverlay() {
+      document.getElementById('adminListModal').classList.add('hidden');
+    }
+
+    function setAdminOverlayFilter(status) {
+      adminStatusFilter = status;
+      renderAdminOverlay();
+    }
+
+    function buildAdminTreeHtml(logsToRender) {
+      if (logsToRender.length === 0) {
+        return `<div class="empty-state">Tidak ada data pada kategori status ini.</div>`;
+      }
+
+      const byName = {};
+      logsToRender.forEach(l => {
+        if (!byName[l.nama]) byName[l.nama] = [];
+        byName[l.nama].push(l);
+      });
+
+      return Object.entries(byName).map(([nama, nameLogs]) => {
+        const isNameOpen = expandedNames.has(nama);
+        const byCat = {};
+        nameLogs.forEach(l => {
+          const cat = getCategoryForItem(l.kategoriData);
+          if (!byCat[cat]) byCat[cat] = [];
+          byCat[cat].push(l);
+        });
+
+        const editableNameItems = nameLogs.filter(l => l.status === 'Belum Dicek');
+        const nameEffective = new Set(editableNameItems.map(l => pendingRowStatuses[l.id] || 'Belum Dicek'));
+        const isNameMixed = editableNameItems.length > 0 && nameEffective.size > 1;
+        const pendingName = isNameMixed
+          ? 'Optional'
+          : (editableNameItems.length > 0 ? [...nameEffective][0] : 'Belum Dicek');
+
+        const hasNameActionable = editableNameItems.some(l => {
+          const p = pendingRowStatuses[l.id];
+          return (p === 'Disetujui' || p === 'Ditolak');
+        });
+        const nameBtnCls = isNameMixed ? 'optional' : (pendingName === 'Disetujui' ? 'approve' : (pendingName === 'Ditolak' ? 'reject' : 'optional'));
+        const nameSelCls = isNameMixed ? 'is-mixed' : (pendingName === 'Disetujui' ? 'is-approve' : (pendingName === 'Ditolak' ? 'is-reject' : ''));
+
+        const catsHtml = Object.entries(byCat).map(([cat, catLogs]) => {
+          const catKey = `${nama}::${cat}`;
+          const isCatOpen = expandedCats.has(catKey);
+          const catEditableItems = catLogs.filter(l => l.status === 'Belum Dicek');
+          const catEffective = new Set(catEditableItems.map(l => pendingRowStatuses[l.id] || 'Belum Dicek'));
+          const isCatMixed = catEditableItems.length > 0 && catEffective.size > 1;
+          const pendingCat = isCatMixed
+            ? 'Optional'
+            : (catEditableItems.length > 0 ? [...catEffective][0] : 'Belum Dicek');
+
+          const hasCatActionable = catEditableItems.some(l => {
+            const p = pendingRowStatuses[l.id];
+            return (p === 'Disetujui' || p === 'Ditolak');
+          });
+          const catBtnCls = isCatMixed ? 'optional' : (pendingCat === 'Disetujui' ? 'approve' : (pendingCat === 'Ditolak' ? 'reject' : 'optional'));
+          const catSelCls = isCatMixed ? 'is-mixed' : (pendingCat === 'Disetujui' ? 'is-approve' : (pendingCat === 'Ditolak' ? 'is-reject' : ''));
+
+          const itemsHtml = catLogs.map(log => {
+            const isEditable = log.status === 'Belum Dicek';
+            const effectiveStatus = pendingRowStatuses[log.id] || log.status;
+            const selCls = effectiveStatus === 'Disetujui' ? 'is-approve' : (effectiveStatus === 'Ditolak' ? 'is-reject' : '');
+            const showSend = isEditable && (effectiveStatus === 'Disetujui' || effectiveStatus === 'Ditolak');
+
+            let actionHtml = '';
+            if (!isEditable) {
+              const isRej = log.status === 'Ditolak';
+              actionHtml = `
+                <span class="badge ${isRej ? 'ditolak' : 'selesai'}">${escapeHtml(log.status)}</span>
+                <span class="btn-icon-send ${isRej ? 'done-reject' : 'done'}">${isRej ? '✕' : '✓'}</span>`;
+            } else {
+              actionHtml = `
+                <select class="status-select ${selCls}" onchange="onRowStatusSelect('${escapeHtml(log.id)}', this.value)">
+                  <option value="Belum Dicek" ${effectiveStatus === 'Belum Dicek' ? 'selected' : ''}>Belum Dicek</option>
+                  <option value="Disetujui" ${effectiveStatus === 'Disetujui' ? 'selected' : ''}>Disetujui</option>
+                  <option value="Ditolak" ${effectiveStatus === 'Ditolak' ? 'selected' : ''}>Ditolak</option>
+                </select>
+                ${showSend ? `<button type="button" class="btn-icon-send ${effectiveStatus === 'Disetujui' ? 'approve' : 'reject'}" title="Konfirmasi" onclick="confirmRowStatus('${escapeHtml(log.id)}')">➤</button>` : ''}`;
+            }
+
+            return `
+              <div class="log-item-row">
+                <div class="log-item-info">
+                  <div class="log-item-field">${escapeHtml(log.kategoriData)}</div>
+                  <div class="log-item-val">${escapeHtml(log.dataBaru)}</div>
+                  <div class="log-item-time">${escapeHtml(log.timestamp)}</div>
+                </div>
+                <div class="status-action-wrap">${actionHtml}</div>
+              </div>`;
+          }).join('');
+
+          const catActionHtml = catEditableItems.length > 0 ? `
+            <div class="status-action-wrap" onclick="event.stopPropagation()">
+              <select class="status-select ${catSelCls}" onchange="onBulkStatusSelect('cat', '${escapeHtml(nama)}', '${escapeHtml(cat)}', this.value)">
+                ${isCatMixed ? `<option value="Optional" selected>Optional</option>` : ''}
+                <option value="Belum Dicek" ${!isCatMixed && pendingCat === 'Belum Dicek' ? 'selected' : ''}>Belum Dicek</option>
+                <option value="Disetujui" ${!isCatMixed && pendingCat === 'Disetujui' ? 'selected' : ''}>Setujui</option>
+                <option value="Ditolak" ${!isCatMixed && pendingCat === 'Ditolak' ? 'selected' : ''}>Tolak</option>
+              </select>
+              ${hasCatActionable ? `<button type="button" class="btn-icon-send ${catBtnCls}" title="Eksekusi semua isian kategori ini" onclick="confirmBulkStatus('cat', '${escapeHtml(nama)}', '${escapeHtml(cat)}')">➤</button>` : ''}
+            </div>` : '';
+
+          return `
+            <div class="log-cat-card ${isCatOpen ? 'is-open' : ''}">
+              <div class="log-cat-header" onclick="toggleLogCat('${escapeHtml(nama)}', '${escapeHtml(cat)}')">
+                <div class="log-cat-title">${isCatOpen ? '▾' : '▸'} ${escapeHtml(cat)} (${catLogs.length})</div>
+                ${catActionHtml}
+              </div>
+              <div class="log-cat-body">${itemsHtml}</div>
+            </div>`;
+        }).join('');
+
+        const nameActionHtml = editableNameItems.length > 0 ? `
+          <div class="status-action-wrap" onclick="event.stopPropagation()">
+            <select class="status-select ${nameSelCls}" onchange="onBulkStatusSelect('name', '${escapeHtml(nama)}', '', this.value)">
+              ${isNameMixed ? `<option value="Optional" selected>Optional</option>` : ''}
+              <option value="Belum Dicek" ${!isNameMixed && pendingName === 'Belum Dicek' ? 'selected' : ''}>Belum Dicek</option>
+              <option value="Disetujui" ${!isNameMixed && pendingName === 'Disetujui' ? 'selected' : ''}>Setujui</option>
+              <option value="Ditolak" ${!isNameMixed && pendingName === 'Ditolak' ? 'selected' : ''}>Tolak</option>
+            </select>
+            ${hasNameActionable ? `<button type="button" class="btn-icon-send ${nameBtnCls}" title="Eksekusi semua isian nama ini" onclick="confirmBulkStatus('name', '${escapeHtml(nama)}', '')">➤</button>` : ''}
+          </div>` : '';
+
+        return `
+          <div class="log-name-card ${isNameOpen ? 'is-open' : ''}">
+            <div class="log-name-header" onclick="toggleLogName('${escapeHtml(nama)}')">
+              <div class="log-name-title">
+                <span class="log-name-text" title="${escapeHtml(nama)}">${isNameOpen ? '▾' : '▸'} ${escapeHtml(nama)}</span>
+                <span class="log-meta-pill">${Object.keys(byCat).length} kat · ${nameLogs.length} item</span>
+              </div>
+              ${nameActionHtml}
+            </div>
+            <div class="log-name-body">${catsHtml}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderAdminOverlay() {
+      const logs = getLogs();
+      const filtered = adminStatusFilter === 'ALL'
+        ? logs
+        : logs.filter(l => l.status === adminStatusFilter);
+
+      document.getElementById('adminOverlayTitle').textContent =
+        adminStatusFilter === 'ALL' ? 'Daftar Status: Total' : `Daftar Status: ${adminStatusFilter}`;
+
+      document.getElementById('tabOverlayAll').classList.toggle('active', adminStatusFilter === 'ALL');
+      document.getElementById('tabOverlayPending').classList.toggle('active', adminStatusFilter === 'Belum Dicek');
+      document.getElementById('tabOverlayApproved').classList.toggle('active', adminStatusFilter === 'Disetujui');
+      document.getElementById('tabOverlayRejected').classList.toggle('active', adminStatusFilter === 'Ditolak');
+
+      document.getElementById('adminOverlayTree').innerHTML = buildAdminTreeHtml(filtered);
+    }
+
+    function renderAdminLogs() {
+      const logs = getLogs();
+      const total = logs.length;
+      const pending = logs.filter(l => l.status === 'Belum Dicek').length;
+      const approved = logs.filter(l => l.status === 'Disetujui').length;
+      const rejected = logs.filter(l => l.status === 'Ditolak').length;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statPending').textContent = pending;
+      document.getElementById('statApproved').textContent = approved;
+      document.getElementById('statRejected').textContent = rejected;
+
+      document.getElementById('adminLogTree').innerHTML = buildAdminTreeHtml(logs);
+
+      if (!document.getElementById('adminListModal').classList.contains('hidden')) {
+        renderAdminOverlay();
+      }
+    }
+
+    function toggleLogName(nama) {
+      if (expandedNames.has(nama)) expandedNames.delete(nama);
+      else expandedNames.add(nama);
+      renderAdminLogs();
+    }
+
+    function toggleLogCat(nama, cat) {
+      const key = `${nama}::${cat}`;
+      if (expandedCats.has(key)) expandedCats.delete(key);
+      else expandedCats.add(key);
+      renderAdminLogs();
+    }
+
+    function onRowStatusSelect(id, val) {
+      const logs = getLogs();
+      const target = logs.find(l => l.id === id);
+      if (!target || target.status === 'Ditolak' || target.status === 'Disetujui') return;
+      if (val === 'Belum Dicek') delete pendingRowStatuses[id];
+      else pendingRowStatuses[id] = val;
+      renderAdminLogs();
+    }
+
+    function confirmRowStatus(id) {
+      const newStatus = pendingRowStatuses[id];
+      if (!newStatus || (newStatus !== 'Disetujui' && newStatus !== 'Ditolak')) return;
+      const logs = getLogs();
+      const updated = logs.map(l => {
+        if (l.id === id && l.status === 'Belum Dicek') {
+          return { ...l, status: newStatus };
+        }
+        return l;
+      });
+      delete pendingRowStatuses[id];
+      saveLogs(updated);
+      renderAdminLogs();
+    }
+
+    function onBulkStatusSelect(type, nama, kategori, val) {
+      const key = type === 'name' ? `name::${nama}` : `cat::${nama}::${kategori}`;
+      if (val === 'Belum Dicek') {
+        delete pendingBulkStatuses[key];
+      } else {
+        pendingBulkStatuses[key] = val;
+      }
+      const logs = getLogs();
+      logs.forEach(l => {
+        const isEditable = l.status === 'Belum Dicek';
+        const matchName = l.nama === nama;
+        const matchCat = type === 'name' || getCategoryForItem(l.kategoriData) === kategori;
+        if (isEditable && matchName && matchCat) {
+          if (val === 'Belum Dicek') delete pendingRowStatuses[l.id];
+          else pendingRowStatuses[l.id] = val;
+        }
+      });
+      renderAdminLogs();
+    }
+
+    function confirmBulkStatus(type, nama, kategori) {
+      const key = type === 'name' ? `name::${nama}` : `cat::${nama}::${kategori}`;
+      const bulkChoice = pendingBulkStatuses[key];
+      const logs = getLogs();
+      let changed = false;
+
+      const updated = logs.map(l => {
+        const isEditable = l.status === 'Belum Dicek';
+        const matchName = l.nama === nama;
+        const matchCat = type === 'name' || getCategoryForItem(l.kategoriData) === kategori;
+        if (isEditable && matchName && matchCat) {
+          const itemPending = pendingRowStatuses[l.id];
+          const finalStatus = (itemPending === 'Disetujui' || itemPending === 'Ditolak')
+            ? itemPending
+            : (bulkChoice === 'Disetujui' || bulkChoice === 'Ditolak' ? bulkChoice : null);
+          if (finalStatus) {
+            changed = true;
+            delete pendingRowStatuses[l.id];
+            return { ...l, status: finalStatus };
+          }
+        }
+        return l;
+      });
+
+      delete pendingBulkStatuses[key];
+      if (type === 'name') {
+        Object.keys(pendingBulkStatuses).forEach(k => {
+          if (k.startsWith(`cat::${nama}::`)) delete pendingBulkStatuses[k];
+        });
+      }
+      if (changed) saveLogs(updated);
+      renderAdminLogs();
+    }
+
+    function refreshAdminLogs() {
+      const btn = document.getElementById('refreshAdminBtn');
+      if (!btn) { renderAdminLogs(); return; }
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span> Memuat...`;
+      setTimeout(() => {
+        renderAdminLogs();
+        btn.disabled = false;
+        btn.textContent = 'Refresh';
+      }, 350);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNamaSelect();
+      renderAccordion();
+
+      const loginUser = document.getElementById('loginUser');
+      const loginPass = document.getElementById('loginPass');
+      const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+      const syncLoginBtn = () => {
+        loginSubmitBtn.disabled = !loginUser.value.trim() || !loginPass.value.trim();
+      };
+      loginUser.addEventListener('input', syncLoginBtn);
+      loginPass.addEventListener('input', syncLoginBtn);
+
+      document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        loginSubmitBtn.disabled = true;
+        loginSubmitBtn.innerHTML = `<span class="spinner"></span> Cek...`;
+        setTimeout(() => {
+          if (loginUser.value.trim() === 'overlord' && loginPass.value.trim() === '182182') {
+            isAdminLoggedIn = true;
+            closeLoginModal();
+            loginUser.value = '';
+            loginPass.value = '';
+            loginSubmitBtn.textContent = 'Login';
+            document.getElementById('viewWorker').classList.add('hidden');
+            document.getElementById('viewAdmin').classList.remove('hidden');
+            renderAdminLogs();
+          } else {
+            const errEl = document.getElementById('loginError');
+            errEl.textContent = 'User ID atau Password salah.';
+            errEl.classList.remove('hidden');
+            loginSubmitBtn.textContent = 'Login';
+            syncLoginBtn();
+          }
+        }, 350);
+      });
+    });
   </script>
 </body>
 </html>
